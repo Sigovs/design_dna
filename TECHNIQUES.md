@@ -125,6 +125,24 @@ to two, each with the clause of the idea it serves.
 
 ---
 
+## 7. Dealer components Alex approved — offer them on the next dealer site
+
+Built and approved on CAR LOFT V5 (2026-11-17, Alex: "очень красиво, сохрани как
+вариант для наших дилерских"). Offered like any row here: an option, never a default;
+the next client's own direction still decides. Source:
+`c:\____WORK\CAR LOFT\src\components\v5\` and `src\styles\stock.css`.
+
+| Component | What it does | How it is made · constraints | Status |
+|---|---|---|---|
+| **Grainy dark ground** | The site's one dark surface: graphite + 2–3 uneven neutral light pools + film grain — every dark plate on the page (reviews, payment result, trade-in, car bar) shares it | Radial gradients (white at 0.025–0.075) over graphite + an `feTurbulence` grain tile at 0.07 opacity in a `::before`; a form plate on it goes translucent (white 0.045) so the light shows through. One ground per page (§5) | available |
+| **Value your trade card (VDP)** | Trade-in as one dark card: the promise + three numbered steps (01 tell us · 02 we look and offer · 03 put it toward *this* car) left; "Your car" form plate right — Year/Make/Model/Mileage 2×2, condition toggles, near-white ask | `Vdp.jsx` `TradeIn`. The ask opens the enquiry drawer with Trade-in ticked and the car written into the message — no jump away. No timing promises in the steps (`content-provenance`) | available |
+| **Ask drawer (VDP)** | "Ask about this car" slides in from the right with the form; the car (photo, price, stock no.) pinned at the top; topic toggles (availability, viewing, CARFAX, financing, trade-in); other asks open it pre-ticked | `AskDrawer.jsx`. Scrim, Escape, focus trap and return; the mockup says plainly that nothing is sent | available |
+| **Car bar (VDP)** | Once the summary's asks scroll out under the header, a bar rises from the bottom: thumb, title, price, Call, Ask — steps aside at the footer and while the drawer is open; phones: price + call icon + Ask | `CarBar.jsx`, IntersectionObserver with the header height as rootMargin; on the grainy dark ground; reduced motion = no slide | available |
+| **Save · Share · Text to phone (VDP)** | One quiet row at the foot of the summary, under the asks: Save (heart, kept), Share, Text to phone (a number field opens under the row) | `SaveShare.jsx`. Save in localStorage (try/catch), Share = `navigator.share`, else copy the link; `role=status` note; container query stacks icon over word when the row is narrow. The mockup says nothing is sent | available |
+| **SRP inline filter accordion** | No sidebar, no drawer, no inner scroll: Filters at the left of the make-chips bar (not sticky; makes wrap on 768+, scroll on phones), sort in the title row; the panel opens across the page under the bar — row 1 price/year/mileage sliders, row 2 body/transmission/drivetrain pills, row 3 colour swatches with words; Reset + "Show N cars" | `Srp.jsx` `FilterPanel`, grid-rows 0fr→1fr, `inert` + delayed `visibility` when closed, Escape returns focus to Filters; make lives only in the chips row | available |
+
+---
+
 ## Upstream check — 2026-11-15
 
 Read from the GitHub API (`gh api repos/<repo>`); "last push" is the latest commit on

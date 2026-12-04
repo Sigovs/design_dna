@@ -5,7 +5,7 @@ model: opus
 ---
 
 > **Since 2026-10-25 (Alex, step 3):** lead every review with the whole-page read —
-> top to bottom as one object, at 1440 and 390: one idea in every section · finished
+> top to bottom as one object, at 1920, 1440, 1024, 768 and 390: one idea in every section · finished
 > and connected · the buyer's UX (`TASTE.md` §0 rule 7). The full panel, the
 > disposition table and the declarations check below are advice: run them when asked
 > or when the page is failing and you need to know why. Only Gate 1 blocks.

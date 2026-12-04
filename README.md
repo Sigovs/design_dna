@@ -636,7 +636,7 @@ while it is honest.
    focus, 44px targets, reduced motion with nothing hidden, no horizontal scroll, no
    console errors. Then the page is read **top to bottom as one object**: does every
    section carry the same idea, does it feel finished and connected, does the buyer's
-   UX work at 1440 and 390? Then it is opened in the browser and **Alex gives a score
+   UX work at 1920, 1440, 1024, 768 and 390? Then it is opened in the browser and **Alex gives a score
    out of 10**; silence is not approval. The Design Read, Concept Gate, three-direction
    EXPLORE, Critique Panel, section ledger, vault query and the sealed gate chain are
    advice. Gates 2–4 still run as reports: A1 is measured and never blocks, a grid of
@@ -644,11 +644,19 @@ while it is honest.
    claim-shaped string so each can be checked against a real source — no ledger file
    is required, and a prior concept or an agent is still never a source.
    `npm run fixtures` keeps four rejected artefacts on file as calibration for the
-   instruments.
-1. **Two tiers, and the tier decides everything.** Invariants are universal
-   quality laws and never yield; dialect rules are aesthetic positions, each with a
-   stated `yields when:`. Yielding for a stated reason is correct practice —
-   yielding silently is the only real failure.
+   instruments. *Since 2026-12-03* a build that uses the workflow (`WORKFLOW.md`)
+   owes four checkable artefacts before markup — requirements matrix, reference
+   analysis, `images.json`, section storyboard — and a refinement review with
+   screenshot evidence after it; objective defects block, creative diagnostics
+   (section repetition, motion, type ranks, images) are review evidence only.
+1. **Two tiers, one precedence model.** Invariants are universal quality laws;
+   dialect rules are aesthetic positions, each with a stated `yields when:`. The
+   invariants never yield to a brief, a direction or a reference — only an explicit
+   instruction from Alex can set one aside, and the truth-and-access floors not even
+   then; the build standard's positions and the dialect rank below the client's
+   requirements, the project's art direction, its approved references and its brand
+   (`.claude/rules/design-dna.md` §0). Yielding for a stated reason is correct practice — yielding silently is the
+   only real failure.
 2. **The invariants are about organisation, not appearance.** Intentional spatial
    hierarchy with internal gaps smaller than external; rhythm and optical balance;
    legible rank; body-length text built for sustained reading; line breaks that read

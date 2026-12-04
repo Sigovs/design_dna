@@ -31,15 +31,20 @@ the DNA order. The technique palette is [`TECHNIQUES.md`](TECHNIQUES.md).
 
 ## Order of authority
 
-1. **Truth and access** — contrast, provenance, reduced motion, discoverability.
-   Never yields.
-2. **`TASTE.md` and the INVARIANT tier of `skills/`** — the taste system is the
-   authority on taste.
-3. **`.claude/rules/design-dna.md`** — the build standard.
-4. **The selected dialect's DIALECT tier** — each rule with its own `yields when:`.
-5. **Plugins and `external/`** — `frontend-design`, Scrollcraft, `threejs-webgl`,
-   `gsap-scrolltrigger`. **Reference material only; they bind nothing** and may
-   never be named as the reason for a design decision.
+Floors, outside the ranking: platform and safety rules; truth and access (contrast,
+provenance, reduced motion, keyboard and discoverability). An instruction that would
+break a floor is delivered without the defect, and the conflict is reported.
+
+1. Explicit user instructions
+2. Approved client and business requirements
+3. Project-specific art direction (the project's `CLAUDE.md`, `BRIEF.md`, the approved storyboard)
+4. Approved visual references — principles, not pixels, unless reproduction mode was explicitly requested
+5. The project's brand / design system
+6. Central Design DNA — the build standard, then the selected dialect. (The INVARIANT tier of `TASTE.md`/`skills/` describes defects: no brief, direction or reference outranks it; only an explicit user instruction can set one aside, named in the report.)
+7. Optional external inspiration, plugins and component libraries — they bind nothing
+8. Generic defaults
+
+Full model, with rule ids: [`.claude/rules/design-dna.md`](.claude/rules/design-dna.md) §0. No other file keeps its own order.
 
 ## The standing principles
 
@@ -60,9 +65,10 @@ the DNA order. The technique palette is [`TECHNIQUES.md`](TECHNIQUES.md).
 11. Large typography may act as scenery and depth, including behind 3D objects.
 12. Restraint. Premium is not more elements.
 13. Compare the result to the intended reference, never to the previous build.
-14. Nothing is done until it has been seen in a browser at desktop **and** mobile.
-15. When a reference image or storyboard exists, its composition, scale, lighting,
-    spacing and hierarchy are the primary visual authority unless told otherwise.
+14. Nothing is done until it has been seen in a browser at 1920, 1440, 1024, 768 and 390.
+15. When an approved reference exists, its principles guide an original composition;
+    its layout is reproduced only when reproduction was explicitly asked for. The
+    project's own approved storyboard is the composition authority.
 
 ## Load order for a visual task
 

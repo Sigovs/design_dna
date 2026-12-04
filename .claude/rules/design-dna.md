@@ -14,22 +14,51 @@ this file is only saying how it lands in a cinematic build.
 
 ## 0. Order of authority
 
-Highest first. When two lines disagree, the higher one wins and the lower one
-yields **out loud**, in the report.
+**This is the one precedence model for design decisions.** Every other file —
+`CLAUDE.md`/`AGENTS.md`, the `design-dna` skill, the production pipeline, the
+SessionStart hook, the `CLAUDE.md` that `setup.mjs` writes into projects — points
+here instead of keeping its own order. *Unified 2026-12-03.*
 
-| | Layer | Examples |
+**Floors, outside the ranking.** Nothing in this repository outranks the platform:
+Claude Code's own system, safety and permission rules come first and are not
+restated here. Below them, **truth and access** never yield to any rank —
+`color I1` `I2` `I3` `I6` · `CP3`–`CP7` · `GI3` · `DM4` `DM5` · `U6` `U7` `U12` ·
+`I7` (the 14px functional floor) · keyboard and focus · reduced motion with nothing
+hidden. An instruction from any rank that would break a floor is delivered without
+the defect, and the conflict is named in the report.
+
+**The quality invariants are not ranked against a brief either.** The INVARIANT tier
+of `TASTE.md` and `skills/` describes defects, not tastes (`TASTE.md` §1): a
+requirement, a project direction, a reference or a brand that seems to require
+breaking one has specified a defect, and its intent is delivered without it. Only an
+explicit user instruction (rank 1) can set a non-floor invariant aside for a task,
+and the report names the rule.
+
+**The ranking**, highest first. When two ranks disagree the higher one wins and the
+lower one yields **out loud**, in the report.
+
+| | Source | What it covers |
 |---|---|---|
-| 1 | **Truth and access** — never yields to anything | `color I1` `I2` `I3` `I6` · `CP3`–`CP7` (CP1/CP2 ledger advice) · `GI3` · `DM4` `DM5` · `U6` `U7` `U12` |
-| 2 | **`TASTE.md` + the INVARIANT tier of `skills/`** | `C1`–`C21` (C17, C20 advice, C22 retired) · `I1`–`I10` (typography I4, color I4 advice) · `DM1`–`DM10` · `MJ1`–`MJ11` (MJ1, MJ2, MJ10 advice) · `U1`–`U19` · `G1`–`G8` |
-| 3 | **This file** — `DNA1`–`DNA102`, the build standard | camera language, shot list, lighting, annotation craft |
-| 4 | **The selected dialect's DIALECT tier** | `auction-editorial` · `cinematic-industrial` · `immersive-authored-world` |
-| 5 | **Plugins and `external/`** — reference only, binds nothing | `frontend-design` · Scrollcraft · `threejs-webgl` · `gsap-scrolltrigger` · Awwwards and other galleries, 21st.dev (standing sources, `DNA96`–`DNA97`) |
+| 1 | **Explicit user instructions** | what Alex says for this task, in the session |
+| 2 | **Approved client and business requirements** | the brief, the requirements matrix (`dna/requirements-matrix.json`), brand-book bans |
+| 3 | **Project-specific art direction** | the project's `CLAUDE.md` direction, `BRIEF.md`, the approved section storyboard |
+| 4 | **Approved visual references** | their principles — composition, type relationships, rhythm, photography treatment. Their layout only in reproduction mode (`agents/designer.md`) |
+| 5 | **The project's brand / design system** | tokens, components and language already approved in the project |
+| 6 | **Central Design DNA** | its positions beyond the invariants: this file, `DNA1`–`DNA102` (aesthetic defaults, process, technique) → the selected dialect's DIALECT tier. The invariants themselves (`C1`–`C21`, `I1`–`I10`, `DM1`–`DM10`, `MJ1`–`MJ12`, `U1`–`U27`, `G1`–`G8`) stand above ranks 2–8, see above |
+| 7 | **Optional external inspiration** | plugins, `external/`, 21st.dev and other component libraries, Awwwards and other galleries (`DNA96`–`DNA97`) — material, bind nothing |
+| 8 | **Generic defaults** | an agent's own habits, a library's default skin |
 
-**Layer 5 is material, not instruction.** `external/README.md` states the rule and
+**Rank 7 is material, not instruction.** `external/README.md` states the rule and
 it applies to the installed plugins identically: an agent that has read `TASTE.md`,
 `skills/` and this file is fully instructed. A plugin may be mined for technique.
 It may never be cited as the reason for a design decision, and neither may a
-library name — a tool is never a direction (`TASTE.md` §2).
+library name — a tool is never a direction (`TASTE.md` §2). A tool hook that injects
+its own design rules into a session belongs to rank 7 too: since 2026-12-03 the
+`impeccable` hooks run only in projects that opted in (`.impeccable/config.json`).
+
+**When ranks 1–5 override a rank-6 position**, or rank 1 sets an invariant aside,
+the report names the rule and the reason in one line. That is a recorded yield, not
+a defect.
 
 **Where this file states an aesthetic default** — a dark ground, a compressed FOV,
 a hairline annotation — **a declared dialect may replace it.** Where it states an
@@ -59,9 +88,11 @@ negotiable only by a stated brief requirement.
 11. Large typography may act as scenery and depth, including behind 3D objects.
 12. Restraint. Premium is not more elements.
 13. Compare the result to the intended reference, never to the previous build.
-14. Nothing is done until it has been seen in a browser at desktop **and** mobile.
-15. When a reference image or storyboard exists, its composition, scale, lighting,
-    spacing and hierarchy are the primary visual authority unless told otherwise.
+14. Nothing is done until it has been seen in a browser at 1920, 1440, 1024, 768 and 390.
+15. When an approved reference exists, its principles — composition, scale, lighting,
+    spacing, hierarchy, photography treatment — guide an original composition; its
+    layout is reproduced only when reproduction was explicitly asked for. The
+    project's own approved storyboard is the composition authority (§0, rank 3).
 
 ---
 
@@ -78,9 +109,11 @@ UX as the buyer would (`TASTE.md` §0, rule 7).
 *technical-luxury*, *nocturne-industrial*. "Modern", "clean" and "minimal" are
 excuses; "a Three.js site" or "a GSAP page" names a tool and is refused outright.
 
-**`DNA3` — Reference authority.** When a storyboard, frame or reference image
-exists it governs composition, scale, lighting, spacing and hierarchy, and every
-deviation is named in the report with its reason. It does **not** override layer 1:
+**`DNA3` — Reference authority.** The project's approved storyboard or frame
+governs composition, scale, lighting, spacing and hierarchy, and every deviation is
+named in the report with its reason. An outside reference (§0, rank 4) contributes
+its principles, recorded in `dna/reference-analysis.json` with what is not taken;
+its layout is copied only in reproduction mode (`agents/designer.md`). It does **not** override layer 1:
 a reference with unreadable type gets a re-composed reading zone (`GI5`), not a
 waiver on `I7` or `color I6`.
 
@@ -452,7 +485,7 @@ elsewhere, not a local Three.js build. A moodboard signal alone cannot recommend
 `DNA101` recommends it only when the compositing plan holds an independently
 controlled volumetric subject, camera or scene, and even then it never selects it.
 
-**Проверка always runs** Gate 1, the whole-page read, the browser at 1440 and 390,
+**Проверка always runs** Gate 1, the whole-page read, the browser at 1920, 1440, 1024, 768 and 390 (`lib/viewports.mjs`),
 and the reduced-motion and scripts-off paths (`DNA86`–`DNA89`). The stage only adds
 to them.
 
@@ -491,7 +524,12 @@ Centre-everything is the default that reads as a template. Off-centre needs a
 counterweight — a mass, a rule, a field of quiet — or it reads as a mistake.
 
 **`DNA7` — Scale changes are bold or they are not changes.** Adjacent hierarchy
-levels differ by at least ~1.6×, or they are one level wearing two sizes (`I1`).
+levels are told apart at a glance, or they are one level wearing two sizes (`I1`).
+A size step of roughly 1.6× is this file's starting position for a scale built on
+size alone; weight, register, colour or position can carry the step instead, and an
+editorial composition may break a conventional scale on purpose. The ratio is a
+diagnostic (`gates/typography.mjs` reports the rendered ranks and their ratios),
+never a pass mark — the evaluation framework is under typography `I1`.
 
 **`DNA8` — Negative space has a job.** It is the pause between two events (`C10`),
 and sections exhale downward — more space below than above (spacing `D2`, composition `D5`).

@@ -70,6 +70,7 @@ const ctx = {
 if (argv.includes('--gate')) {
   const g = gate(flag('--gate'), prev, ctx);
   console.log(g.open ? `${flag('--gate')}: OPEN` : `${flag('--gate')}: CLOSED\n  - ${g.reasons.join('\n  - ')}`);
+  if (g.notes?.length) console.log(g.notes.map((n) => '  note: ' + n).join('\n'));
   process.exit(g.open ? 0 : 1);
 }
 

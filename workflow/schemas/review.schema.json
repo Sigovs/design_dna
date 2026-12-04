@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 7 · review (dna/review.json)",
+  "description": "Shape only. lib/workflow.mjs validateReview is authoritative: evidence is a screenshot path that exists (relative to the project root); wontfix needs a reason; an open defect is an error under --gate done and a warning otherwise.",
+  "type": "object",
+  "required": ["reviewedAt", "defects"],
+  "properties": {
+    "reviewedAt": { "type": "string", "minLength": 1 },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "observation", "evidence", "location", "fix", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 }, "observation": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1 }, "location": { "type": "string", "minLength": 1 },
+          "fix": { "type": "string", "minLength": 1 }, "status": { "enum": ["open", "fixed", "wontfix"] },
+          "reason": { "type": "string" }
+        },
+        "if": { "properties": { "status": { "const": "wontfix" } } },
+        "then": { "required": ["reason"], "properties": { "reason": { "minLength": 1 } } }
+      }
+    }
+  }
+}

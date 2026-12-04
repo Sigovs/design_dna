@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 6 · visual QA (<project>/.gates/visual-qa.json, written by npm run gates)",
+  "description": "Shape only. lib/workflow.mjs validateVisualQa is authoritative: every width in lib/viewports.mjs QA_WIDTHS (1920/1440/1024/768/390) is present, every screenshot exists (relative to the project root), and motion.observed is true with an existing report when the storyboard declares motion. An array of these records (one per page) is also accepted.",
+  "type": "object",
+  "required": ["page", "capturedAt", "viewports", "missingWidths", "motion"],
+  "properties": {
+    "page": { "type": "string", "minLength": 1 },
+    "capturedAt": { "type": "string", "minLength": 1 },
+    "viewports": { "type": "array", "items": { "type": "object", "required": ["label", "w", "h", "screenshot"], "properties": { "label": { "type": "string" }, "w": { "type": "number" }, "h": { "type": "number" }, "screenshot": { "type": "string", "minLength": 1 } } } },
+    "missingWidths": { "type": "array", "maxItems": 0, "items": { "type": "number" } },
+    "motion": { "type": "object", "required": ["observed"], "properties": { "observed": { "type": "boolean" }, "report": { "type": ["string", "null"] } } }
+  }
+}

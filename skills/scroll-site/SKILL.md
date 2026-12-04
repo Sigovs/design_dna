@@ -180,9 +180,11 @@ rule; this is the checklist that serves it.
       has to move, scale or persist on its own (`DNA101`).
 - [ ] **The claims ledger** — every claim-shaped string with a source (`CP1`).
 
-**If a reference image or storyboard exists, it goes in `BRIEF.md` and it is the
-primary visual authority** for composition, scale, lighting, spacing and hierarchy
-(`DNA3`). It never overrides contrast, the type floor, or provenance.
+**If a storyboard or reference exists, it goes in `BRIEF.md`.** The project's
+approved storyboard governs composition, scale, lighting, spacing and hierarchy
+(`DNA3`); an outside reference contributes its principles, with what is not taken
+written down, and its layout only in reproduction mode. Neither overrides contrast,
+the type floor, or provenance (`.claude/rules/design-dna.md` §0).
 
 ---
 

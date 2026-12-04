@@ -1,0 +1,14 @@
+{
+  "reviewedAt": "",
+  "defects": [
+    {
+      "id": "",
+      "observation": "",
+      "evidence": "",
+      "location": "",
+      "fix": "",
+      "status": "open",
+      "reason": ""
+    }
+  ]
+}

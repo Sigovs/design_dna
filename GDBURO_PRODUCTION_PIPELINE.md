@@ -9,7 +9,12 @@
 
 Downstream tools must not redefine the project's visual direction unless that change is explicitly approved.
 
-## Authority stack
+## Pipeline order
+
+Who decides a design conflict is not this list: it is the one precedence model in
+`.claude/rules/design-dna.md` §0 (user instructions → client requirements → project
+direction → references → project brand → central DNA → external inspiration →
+defaults, under the truth-and-access floors). This list is the order the tools run in.
 
 1. **GDBURO Design DNA** — global visual / interaction principles.
 2. **Project-specific direction** — approved overrides, references, constraints, and rejected patterns.
@@ -18,7 +23,7 @@ Downstream tools must not redefine the project's visual direction unless that ch
 5. **Motion refinement** — improves movement on the running page without reopening the whole design.
 6. **Presentation / video tools** — package finished work for clients, reels, decks, and handoff.
 
-If these conflict, the higher level wins.
+If two tools disagree, resolve it by §0 of the build standard, not by their place in this list.
 
 ## 01 — OpenDesign
 

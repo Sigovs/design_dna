@@ -1,0 +1,15 @@
+{
+  "references": [
+    {
+      "id": "",
+      "kind": "live",
+      "url": "",
+      "path": "",
+      "capturedAt": "",
+      "observed": [{ "id": "", "fact": "", "category": "" }],
+      "measured": [{ "id": "", "property": "", "value": "", "method": "", "category": "" }],
+      "inferred": [{ "id": "", "principle": "", "basedOn": [""], "category": "" }],
+      "proposed": [{ "id": "", "decision": "", "derivedFrom": [""], "notCopied": "", "category": "" }]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# workflow/
+
+Artifacts of the creative workflow. The stages, the command and what blocks are in
+[`../WORKFLOW.md`](../WORKFLOW.md).
+
+- `templates/` — copied into `<project>/dna/` by `npm run setup` (never overwriting).
+  Every value is empty, so an unfilled template fails `npm run workflow` on purpose.
+  Any `*.json` placed here is copied, so a template for `images.json` (stage 3, owned
+  by `lib/images.mjs`) can be added without touching setup.
+- `schemas/` — JSON Schema for each artifact's shape. Documentation only: the
+  validators in `lib/workflow.mjs` are authoritative, and they also check what a
+  schema cannot express (ids that must resolve, files that must exist).

@@ -1,6 +1,6 @@
 ---
 name: design-dna
-description: Alex's design taste system — the entry point. Load this FIRST, before any visual, design, UI, layout, CSS, typography, colour, spacing, imagery or motion work, in any project and any stack, including redesigns, landing pages, dealership and automotive sites, components, slide decks, diagrams and Figma output. It routes to TASTE.md (the manifest with the two-tier model, the Design Read, the delivery modes and the dialect index) and to whichever taste skill the task needs, and it carries one mandatory rule of its own: a section is never designed or critiqued as an isolated composition when it belongs to an existing page. If a project's own CLAUDE.md states a design direction, this still applies — a project direction is executed inside these invariants, never instead of them.
+description: Alex's design taste system — the entry point. Load this FIRST, before any visual, design, UI, layout, CSS, typography, colour, spacing, imagery or motion work, in any project and any stack, including redesigns, landing pages, dealership and automotive sites, components, slide decks, diagrams and Figma output. It routes to TASTE.md (the manifest with the two-tier model, the Design Read, the delivery modes and the dialect index) and to whichever taste skill the task needs, and it carries one mandatory rule of its own: a section is never designed or critiqued as an isolated composition when it belongs to an existing page. If a project's own CLAUDE.md states a design direction, this still applies — a project direction outranks the build standard and the dialect, never the truth-and-access floors or the quality invariants (one precedence model: .claude/rules/design-dna.md §0).
 ---
 
 # Design DNA — the entry point
@@ -105,13 +105,17 @@ A project's `CLAUDE.md` is loaded automatically and often carries a design
 direction of its own — a theme, a mood, a named look. **That is a brief, not a
 replacement.**
 
-- **Invariants never yield to it.** Hierarchy, contrast, token discipline,
-  reduced-motion paths, the composition invariants: a project direction that seems
-  to require breaking one has specified a defect. Deliver its intent without the
-  defect and name that in the report.
-- **Dialect rules do yield to it**, for the stated reason, said out loud.
-- If the project direction and the DNA genuinely conflict on something that is not
-  an invariant, the project wins and the yield is recorded.
+The one precedence model is `.claude/rules/design-dna.md` §0. In short:
+- **Floors never yield to it** — platform and safety rules, then truth and access:
+  contrast, provenance, reduced-motion paths, keyboard, the 14px floor. A project
+  direction that seems to require breaking one has specified a defect. Deliver its
+  intent without the defect and name that in the report.
+- **The INVARIANT tier does not yield to it either** — hierarchy, token
+  discipline, the composition invariants describe defects (`TASTE.md` §1). Only an
+  explicit instruction from Alex can set one aside, and the report names it.
+- **The build standard's positions and the dialect rank below it** (§0: project art
+  direction is rank 3, the central DNA's positions rank 6). The project wins, and the
+  yield is recorded in one line with the rule id.
 
 This step exists because the competing instruction always arrives first: the
 project file is injected, this system is opened. Loud and automatic beats quiet
@@ -159,14 +163,19 @@ not here.
 8. **Reject a locally strong section that weakens the whole page.** That outcome is
    a failed section, not a trade-off, and no isolated screenshot approves it.
 
-### Order of authority for an established design
+### Inside an established design
 
-1. explicit user direction
-2. the current approved whole-page composition
-3. the closest approved sibling sections
-4. the existing design system and components
-5. Design DNA principles
-6. new local invention
+The same model as §0 of the build standard, read for an existing page:
+
+1. explicit user direction (§0 rank 1)
+2. the current approved whole-page composition (rank 3)
+3. the closest approved sibling sections — continue their tokens, type and component
+   language; their **layout** is not a template, and a new section may compose
+   differently (`npm run gates` reports adjacent sections with similar signatures
+   as review evidence) (rank 3)
+4. the existing design system and components (rank 5)
+5. Design DNA principles (rank 6)
+6. new local invention (rank 8)
 
 ---
 

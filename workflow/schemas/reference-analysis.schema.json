@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 2 · reference analysis (dna/reference-analysis.json)",
+  "description": "Shape only. lib/workflow.mjs validateReferences is authoritative: item ids are unique across the file; inferred.basedOn cites observed/measured ids; proposed.derivedFrom cites observed/measured/inferred ids; category \"motion\" is an error on a screenshot or image reference, and on an inferred/proposed item whose citations are all static; path captures must exist (relative to the project root).",
+  "type": "object",
+  "required": ["references"],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+  },
+  "properties": {
+    "references": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "capturedAt", "observed", "measured", "inferred", "proposed"],
+        "anyOf": [{ "required": ["url"] }, { "required": ["path"] }],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "kind": { "enum": ["live", "video", "screenshot", "image"] },
+          "url": { "type": "string" }, "path": { "type": "string" },
+          "capturedAt": { "$ref": "#/$defs/text" },
+          "observed": { "type": "array", "items": { "type": "object", "required": ["id", "fact"], "properties": { "id": { "$ref": "#/$defs/text" }, "fact": { "$ref": "#/$defs/text" }, "category": { "type": "string" } } } },
+          "measured": { "type": "array", "items": { "type": "object", "required": ["id", "property", "value", "method"], "properties": { "id": { "$ref": "#/$defs/text" }, "property": { "$ref": "#/$defs/text" }, "value": { "type": ["string", "number"] }, "method": { "$ref": "#/$defs/text" }, "category": { "type": "string" } } } },
+          "inferred": { "type": "array", "items": { "type": "object", "required": ["id", "principle", "basedOn"], "properties": { "id": { "$ref": "#/$defs/text" }, "principle": { "$ref": "#/$defs/text" }, "basedOn": { "$ref": "#/$defs/ids" }, "category": { "type": "string" } } } },
+          "proposed": { "type": "array", "items": { "type": "object", "required": ["decision", "derivedFrom", "notCopied"], "properties": { "id": { "type": "string" }, "decision": { "$ref": "#/$defs/text" }, "derivedFrom": { "$ref": "#/$defs/ids" }, "notCopied": { "$ref": "#/$defs/text" }, "category": { "type": "string" } } } }
+        }
+      }
+    }
+  }
+}

@@ -39,7 +39,7 @@ decide *identically*.
    explanation, and neither quietness nor loudness is a justification by itself.
 7. **Before showing anything, read the page top to bottom as one object.** It
    replaces the process above, and it is not optional. Scroll the whole rendered
-   page at 1440 and 390 and answer three things:
+   page at 1920, 1440, 1024, 768 and 390 and answer three things:
    - **One idea:** does every section carry the same governing idea down to the
      footer, or does it become a kit of devices or a template halfway down?
    - **Finished:** do the sections connect as one piece, top to bottom?

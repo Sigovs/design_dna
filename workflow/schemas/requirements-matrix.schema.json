@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 1 · requirements matrix (dna/requirements-matrix.json)",
+  "description": "Shape only. Cross-references (every item's source must be a sources[].id) are checked by lib/workflow.mjs validateRequirements, which is authoritative.",
+  "type": "object",
+  "required": ["sources", "sections"],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "source": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }] },
+    "status": { "enum": ["confirmed", "placeholder"] },
+    "item": { "type": "object", "required": ["text", "source"], "properties": { "text": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/source" }, "status": { "$ref": "#/$defs/status" } } },
+    "list": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/item" } }
+  },
+  "properties": {
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "kind"],
+        "anyOf": [{ "required": ["path"] }, { "required": ["url"] }],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "kind": { "enum": ["brief", "ticket", "client", "meeting", "site", "other"] },
+          "path": { "type": "string" }, "url": { "type": "string" }, "date": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "required": ["objectives", "content", "functionality", "sitemap", "journeys", "conversion", "brand", "limitations"],
+      "properties": {
+        "objectives": { "$ref": "#/$defs/list" },
+        "content": { "$ref": "#/$defs/list" },
+        "functionality": { "$ref": "#/$defs/list" },
+        "conversion": { "$ref": "#/$defs/list" },
+        "brand": { "$ref": "#/$defs/list" },
+        "limitations": { "$ref": "#/$defs/list" },
+        "sitemap": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["page", "slug", "purpose", "source"], "properties": { "page": { "$ref": "#/$defs/text" }, "slug": { "$ref": "#/$defs/text" }, "purpose": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/source" }, "status": { "$ref": "#/$defs/status" } } } },
+        "journeys": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["goal", "steps", "source"], "properties": { "goal": { "$ref": "#/$defs/text" }, "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }, "source": { "$ref": "#/$defs/source" }, "status": { "$ref": "#/$defs/status" } } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "page": "",
+      "sections": [
+        {
+          "id": "",
+          "purpose": "",
+          "layout": "",
+          "typography": "",
+          "imageStrategy": { "images": [""] },
+          "background": "",
+          "density": "",
+          "transitionToNext": "",
+          "interaction": "",
+          "motion": { "objective": "", "method": "" }
+        }
+      ]
+    }
+  ]
+}

@@ -8,19 +8,24 @@
  * with an unknown source, motion read off a still, a proposal with no notCopied,
  * a storyboard citing an image that is not in the manifest, a QA run missing a
  * width or a screenshot, a wontfix with no reason, an open defect passing the done
- * gate — or a creative diagnostic failing the build.
+ * gate — or a creative diagnostic failing the build. The creative mix (stage 4) must
+ * never pass a resource the registry does not know, inspiration claimed as an
+ * implementation, an implementation whose files or marker are not there, "verified"
+ * with no QA output, a site with one direction, or a selected implementation at the
+ * done gate — and must pass a project that uses no external resource or 0% motion.
  *
  * Stage 3 is validated by lib/images.mjs (another module); these tests inject stub
  * modules so the workflow's own contract with it is tested deterministically.
  */
-import { mkdtempSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import {
-  checkWorkflow, validateRequirements, validateReferences, validateStoryboard, validateVisualQa, validateReview, TEMPLATES,
+  checkWorkflow, validateRequirements, validateReferences, validateStoryboard, validateVisualQa, validateReview, validateCreativeMix, TEMPLATES,
 } from '../../lib/workflow.mjs';
+import { loadRegistry } from '../../lib/registry.mjs';
 import { workflowCheck, gate } from '../../lib/build-plan.mjs';
 import { QA_VIEWPORTS } from '../../lib/viewports.mjs';
 
@@ -116,8 +121,56 @@ const assets = () => ({
   'BRIEF.md': '# brief', 'refs/shot1.png': PNG, 'review/d1.png': PNG, 'review/d2.png': PNG, '.gates/motion.json': '{}',
   ...Object.fromEntries(QA_VIEWPORTS.map((v) => [`.gates/shots/${v.label}.png`, PNG])),
 });
+/* ── the resource registry the creative mix resolves against: a fixture ───── */
+/* Set through the environment, so every checkWorkflow() and every spawned CLI here
+   reads the fixture and never the real registry/resources.json (written elsewhere). */
+const REG_RESOURCE = (id, o = {}) => ({
+  id, name: `Fixture ${id}`, category: 'motion-library', group: 'tween engines', url: `https://example.com/${id}`, repo: null, version: '1.0.0', kind: 'implementation',
+  license: { spdx: 'MIT', summary: 'MIT', commercialUse: 'allowed', attribution: 'not-required', paidTier: null, source: `https://example.com/${id}/LICENSE` },
+  delivery: 'npm package', frameworks: ['vanilla'], requires: 'none', projectTypes: ['marketing site'], useFor: ['timeline motion'], avoidWhen: ['static pages'],
+  performance: 'transform/opacity only', accessibility: 'respects reduced motion when told to', mobile: 'works on touch',
+  mcp: { available: false, evidence: null }, verification: { status: 'verified', checkedAt: '2026-12-03', method: 'installed and ran the demo', notes: '' }, tags: ['motion'], ...o,
+});
+const REGISTRY_DIR = project({
+  'resources.json': { version: 1, updated: '2026-12-03', resources: [
+    REG_RESOURCE('gsap'),
+    REG_RESOURCE('gallery', { category: 'inspiration-gallery', kind: 'inspiration', license: { spdx: null, summary: 'browse only', commercialUse: 'unknown', attribution: 'unknown', paidTier: null, source: 'https://example.com/terms' } }),
+    REG_RESOURCE('mystery-lib', { license: { spdx: null, summary: 'no licence file found', commercialUse: 'unknown', attribution: 'unknown', paidTier: null, source: 'https://example.com/mystery' } }),
+  ] },
+  'techniques/99-fixture-reveal.md': '---\nid: 99-fixture-reveal\nname: Fixture Reveal\nrepo: https://github.com/example/reveal\ncommit: abc123   # 2026-12-01\ndemo: https://example.com/reveal\ndemo_verified: "2026-12-03 renders"\nlicence: MIT\ncopy_allowed: attribution\ncomplexity: low\ntags: [scroll, reveal]\n---\n\n## Use when\n\n- a still photograph enters once\n',
+});
+process.env.DNA_REGISTRY_PATH = join(REGISTRY_DIR, 'resources.json');
+process.env.DNA_TECHNIQUES_DIR = join(REGISTRY_DIR, 'techniques');
+const REG = loadRegistry();
+
+const direction = (id, o = {}) => ({
+  id, name: `direction ${id}`, composition: `held frames ${id}`, imageTreatment: 'graded building photographs', typography: 'Archivo caps, stepped lines',
+  navigation: 'dark glass header', contentRhythm: 'frame, panel, frame', interactionModel: 'scroll only', motionLanguage: 'panels slide over held frames', mix: { 'original-art-direction': 70, 'functional-components': 30 }, ...o,
+});
+const CM = {
+  project: { name: 'Fixture Motors', industry: 'automotive consignment', audience: 'owners of exotic cars', objectives: ['consignment leads'], emotion: 'calm confidence', stack: 'static html + gsap', constraints: ['no inventory pages'], scope: 'site' },
+  inheritanceCheck: { previousProjects: [{ name: 'Gold Coast', patternsNotToInherit: ['form border beam'] }], notes: '' },
+  directions: [direction('a'), direction('b', { composition: 'bound record of plates', motionLanguage: 'none — a still record' })],
+  selectedDirection: 'a', selectionReason: 'held frames carry the facility story',
+  mix: { 'original-art-direction': 50, 'editorial-typography-photography': 30, 'motion-component-libraries': 10, 'functional-components': 10, 'advanced-motion-3d': 0 },
+  mixRationale: 'the building and the type carry it; one tween engine for the panels',
+  resources: [
+    { id: 'gsap', status: 'verified', use: 'implementation', reason: 'already pinned in the stack', intendedUse: 'panel timeline',
+      evidence: { files: ['js/site.js'], marker: 'gsap.timeline', dependencies: [{ name: 'gsap', version: '3.15.0' }], adaptations: 'own easing tokens', mobile: 'shorter travel at 390, seen', reducedMotion: 'panels static, seen', qa: ['.gates/screens/390.png', '.gates/motion.json'] } },
+    { id: 'gallery', status: 'selected', use: 'inspiration', reason: 'held-frame compositions', intendedUse: 'study the framing' },
+    { id: '99-fixture-reveal', status: 'rejected', reason: 'one reveal device is enough' },
+    { id: 'mystery-lib', status: 'evaluated' },
+  ],
+  custom: [{ id: 'hairline-rules', description: 'two red rules grow per chapter', files: ['index.html'], marker: 'data-rule', mobile: 'rules shorten at 390', reducedMotion: 'rules drawn, no growth' }],
+};
+const MIX_FILES = () => ({
+  'index.html': '<!doctype html><main><hr data-rule></main><script src="js/site.js"></script>',
+  'js/site.js': 'const tl = gsap.timeline();\n',
+  'package.json': { name: 'fixture', dependencies: { gsap: '3.15.0' } },
+  '.gates/screens/390.png': PNG, '.gates/motion.json': '{}',
+});
 const full = (over = {}) => project({
-  ...assets(),
+  ...assets(), ...MIX_FILES(), 'dna/creative-mix.json': CM,
   'dna/requirements-matrix.json': REQ, 'dna/reference-analysis.json': REF, 'dna/images.json': IMAGES,
   'dna/section-storyboard.json': SB, '.gates/visual-qa.json': QA, 'dna/review.json': REVIEW, ...over,
 });
@@ -260,6 +313,122 @@ const PASS = join(stubs, 'pass.mjs');
   check('stage 4 · …and none of the diagnostics is an error', errs(fw).length === 0, brief(errs(fw)));
 }
 
+/* ── stage 4: creative mix ───────────────────────────────────────────────── */
+{
+  const root = project(MIX_FILES());
+  const v = (doc, o = {}) => validateCreativeMix(doc, 'cm', { root, registry: REG, ...o });
+  const f = v(CM);
+  check('creative mix · a valid site mix has no errors', errs(f).length === 0, brief(f));
+  check('creative mix · …and no warnings either', warns(f).length === 0, brief(f));
+  check('creative mix · it passes the done gate too (nothing selected-for-implementation is left)', errs(v(CM, { gate: 'done' })).length === 0, brief(errs(v(CM, { gate: 'done' }))));
+
+  const unknown = clone(CM); unknown.resources.push({ id: 'shiny-new-lib', status: 'discovered' });
+  const fu = v(unknown);
+  check('creative mix · a resource id not in the registry is an error', hasRule(fu, 'creative-mix.unknown-resource', 'error') && wellFormed(fu), brief(fu));
+
+  const technique = clone(CM); technique.resources[2] = { id: '99-fixture-reveal', status: 'selected', use: 'inspiration', reason: 'framing only', intendedUse: 'study' };
+  check('creative mix · a motion technique id resolves (techniques are part of the registry)', errs(v(technique)).length === 0, brief(errs(v(technique))));
+
+  const insp = clone(CM); insp.resources[1].status = 'implemented'; insp.resources[1].evidence = { files: ['index.html'] };
+  const fi = v(insp);
+  check('creative mix · inspiration marked implemented is an error ("inspiration is not an implementation")', hasRule(fi, 'creative-mix.inspiration-implemented', 'error') && errs(fi).some((e) => /inspiration is not an implementation/.test(e.message)), brief(fi));
+
+  const lost = clone(CM); lost.resources[0].evidence.files = ['js/nope.js'];
+  const fl = v(lost);
+  check('creative mix · implemented with a file that does not exist is an error', hasRule(fl, 'creative-mix.missing-file', 'error') && wellFormed(fl), brief(fl));
+
+  const nofiles = clone(CM); delete nofiles.resources[0].evidence.files;
+  check('creative mix · implemented without evidence.files is an error', hasRule(v(nofiles), 'creative-mix.no-evidence', 'error'));
+  const noev = clone(CM); delete noev.resources[0].evidence;
+  check('creative mix · implemented without any evidence is an error', hasRule(v(noev), 'creative-mix.no-evidence', 'error'));
+
+  const marker = clone(CM); marker.resources[0].evidence.marker = 'ScrollSmoother.create';
+  check('creative mix · a marker absent from every listed file is an error', hasRule(v(marker), 'creative-mix.marker-not-found', 'error'), brief(v(marker)));
+
+  const noQa = clone(CM); delete noQa.resources[0].evidence.qa;
+  check('creative mix · verified without QA files is an error', hasRule(v(noQa), 'creative-mix.verified-without-qa', 'error'));
+  const ghostQa = clone(CM); ghostQa.resources[0].evidence.qa = ['.gates/screens/1920.png'];
+  check('creative mix · verified citing a QA file that does not exist is an error', hasRule(v(ghostQa), 'creative-mix.verified-without-qa', 'error'));
+  const noRm = clone(CM); noRm.resources[0].evidence.reducedMotion = '';
+  check('creative mix · verified without the reduced-motion note is an error', hasRule(v(noRm), 'creative-mix.verified-without-qa', 'error'));
+  const implOnly = clone(CM); implOnly.resources[0].status = 'implemented'; delete implOnly.resources[0].evidence.qa;
+  check('creative mix · implemented (not yet verified) needs no QA', errs(v(implOnly)).length === 0, brief(errs(v(implOnly))));
+
+  const one = clone(CM); one.directions = [one.directions[0]];
+  check('creative mix · a site with one direction is an error', hasRule(v(one), 'creative-mix.directions-count', 'error'));
+  const onePage = clone(one); onePage.project.scope = 'page';
+  check('creative mix · …but a page may have one', errs(v(onePage)).length === 0, brief(errs(v(onePage))));
+
+  const twins = clone(CM); twins.directions[1] = direction('b', { name: 'another name', composition: 'Held  frames A', mix: { 'experimental-effects': 100 } });
+  const ft = v(twins);
+  check('creative mix · two directions identical on all seven fields are an error', hasRule(ft, 'creative-mix.identical-directions', 'error'), brief(ft));
+
+  const sel = clone(CM); sel.selectedDirection = 'c';
+  check('creative mix · a selectedDirection that is not a direction is an error', hasRule(v(sel), 'creative-mix.selected-direction', 'error'));
+
+  const noReason = clone(CM); delete noReason.resources[2].reason;
+  check('creative mix · rejected without a reason is an error', hasRule(v(noReason), 'creative-mix.reason', 'error'));
+
+  const badEnum = clone(CM); badEnum.resources[3].status = 'shortlisted';
+  check('creative mix · a status outside the ladder is an error', hasRule(v(badEnum), 'creative-mix.status', 'error'));
+  const badUse = clone(CM); badUse.resources[1].use = 'vibes';
+  check('creative mix · a use outside inspiration|implementation is an error', hasRule(v(badUse), 'creative-mix.use', 'error'));
+  const badScope = clone(CM); badScope.project.scope = 'universe';
+  check('creative mix · a scope outside site|page|component is an error', hasRule(v(badScope), 'creative-mix.scope', 'error'));
+
+  const lic = clone(CM); lic.resources[3] = { id: 'mystery-lib', status: 'implemented', use: 'implementation', intendedUse: 'tilt cards', evidence: { files: ['js/site.js'] } };
+  check('creative mix · shipping a resource whose licence is unknown, with no licenseNote, is an error', hasRule(v(lic), 'creative-mix.licence', 'error'), brief(v(lic)));
+  lic.resources[3].licenseNote = 'author granted commercial use by mail, 2026-12-02, saved in dna/permissions/mystery.eml';
+  check('creative mix · …and a licenseNote clears it', !hasRule(v(lic), 'creative-mix.licence'), brief(v(lic)));
+
+  const pending = clone(CM); pending.resources[3] = { id: 'mystery-lib', status: 'selected', use: 'implementation', reason: 'tilt cards', intendedUse: 'tilt cards', licenseNote: 'pending' };
+  check('creative mix · a selected implementation is fine before the done gate', errs(v(pending)).length === 0, brief(errs(v(pending))));
+  const fd = v(pending, { gate: 'done' });
+  check('creative mix · …and an error under --gate done ("selected but never implemented")', hasRule(fd, 'creative-mix.selected-not-implemented', 'error') && errs(fd).some((e) => /selected but never implemented/.test(e.fix)), brief(fd));
+
+  const plain = clone(CM); plain.resources = []; plain.mix = { 'original-art-direction': 80, 'functional-components': 20 };
+  check('creative mix · a project using no external resource (custom only) passes', errs(v(plain)).length === 0 && errs(v(plain, { gate: 'done' })).length === 0, brief(v(plain)));
+
+  const still = clone(CM); still.mix = { 'original-art-direction': 60, 'editorial-typography-photography': 40, 'advanced-motion-3d': 0, 'experimental-effects': 0 };
+  const fs0 = v(still);
+  check('creative mix · 0% advanced motion passes, with no warning about it', errs(fs0).length === 0 && !fs0.some((x) => /mix/.test(x.rule)), brief(fs0));
+
+  const sum = clone(CM); sum.mix = { 'original-art-direction': 50, 'functional-components': 20 };
+  const fsum = v(sum);
+  check('creative mix · a mix that does not sum to 100 is a warning (a planning estimate), not an error', hasRule(fsum, 'creative-mix.mix-sum', 'warning') && errs(fsum).length === 0 && /planning estimate/.test(fsum.find((x) => x.rule === 'creative-mix.mix-sum').fix));
+  const extra = clone(CM); extra.mix = { 'original-art-direction': 90, 'client-photography': 10 };
+  check('creative mix · an unknown mix key is a warning', hasRule(v(extra), 'creative-mix.unknown-dimension', 'warning') && errs(v(extra)).length === 0);
+  const nan = clone(CM); nan.mix['functional-components'] = 'lots';
+  check('creative mix · a mix value that is not a percentage is an error', hasRule(v(nan), 'creative-mix.mix-value', 'error'));
+  const noInh = clone(CM); noInh.inheritanceCheck = { previousProjects: [], notes: '' };
+  check('creative mix · an empty inheritance check is a warning', hasRule(v(noInh), 'creative-mix.inheritance-empty', 'warning') && errs(v(noInh)).length === 0);
+  const dep = clone(CM); dep.resources[0].evidence.dependencies.push({ name: 'three', version: '0.180.0' });
+  check('creative mix · a dependency found in neither package.json nor any html/js file is a warning', hasRule(v(dep), 'creative-mix.dependency-not-found', 'warning') && errs(v(dep)).length === 0);
+
+  const custom = clone(CM); custom.custom[0].files = ['css/rules.css'];
+  check('creative mix · a custom entry whose file does not exist is an error', hasRule(v(custom), 'creative-mix.missing-file', 'error'));
+  const planned = clone(CM); planned.custom[0] = { id: 'hairline-rules', description: 'two red rules', status: 'planned' };
+  check('creative mix · a planned custom entry needs no files before the build…', errs(v(planned)).length === 0, brief(errs(v(planned))));
+  check('creative mix · …but is an error under --gate done', hasRule(v(planned, { gate: 'done' }), 'creative-mix.planned-not-built', 'error'));
+  const cver = clone(CM); cver.custom[0].status = 'verified';
+  check('creative mix · a verified custom entry without QA files is an error', hasRule(v(cver), 'creative-mix.verified-without-qa', 'error'));
+  cver.custom[0].qa = ['.gates/screens/390.png'];
+  check('creative mix · …and passes with QA files that exist', errs(v(cver)).length === 0, brief(errs(v(cver))));
+
+  const tpl = JSON.parse(readFileSync(join(TEMPLATES, 'creative-mix.json'), 'utf8'));
+  check('creative mix · the unfilled template fails', errs(v(tpl)).length > 0);
+
+  /* through checkWorkflow: stage 4 is storyboard + creative mix */
+  const absent = await checkWorkflow(full({ 'dna/creative-mix.json': undefined }), { stages: [4], imagesModule: PASS });
+  check('creative mix · stage 4 without dna/creative-mix.json is a missing-artifact error', hasRule(absent.findings, 'workflow.missing-artifact', 'error') && absent.findings.some((x) => /creative-mix\.json/.test(x.location) && /npm run resources/.test(x.fix)), brief(absent.findings));
+  const viaOpt = await checkWorkflow(full({ 'dna/creative-mix.json': unknown }), { stages: [4], imagesModule: PASS, registry: REG });
+  check('creative mix · checkWorkflow takes an injected registry and reports through stage 4', hasRule(viaOpt.stages[4], 'creative-mix.unknown-resource', 'error'));
+  const doneGate = await checkWorkflow(full({ 'dna/creative-mix.json': pending }), { gate: 'done', imagesModule: PASS });
+  check('creative mix · --gate done closes on a still-selected implementation resource', hasRule(doneGate.findings, 'creative-mix.selected-not-implemented', 'error'));
+  const implGate = await checkWorkflow(full({ 'dna/creative-mix.json': pending }), { gate: 'implementation', imagesModule: PASS });
+  check('creative mix · …while --gate implementation stays open for it', errs(implGate.findings).length === 0, brief(errs(implGate.findings)));
+}
+
 /* ── stage 6 ─────────────────────────────────────────────────────────────── */
 {
   const d = full();
@@ -315,7 +484,7 @@ const PASS = join(stubs, 'pass.mjs');
   mkdirSync(join(d, 'dna'));
   const files = readdirSync(TEMPLATES).filter((f) => f.endsWith('.json'));
   for (const f of files) copyFileSync(join(TEMPLATES, f), join(d, 'dna', f));
-  check('templates · the four stage templates exist', ['requirements-matrix.json', 'reference-analysis.json', 'section-storyboard.json', 'review.json'].every((f) => files.includes(f)), files.join(', '));
+  check('templates · the stage templates exist (creative-mix.json included)', ['requirements-matrix.json', 'reference-analysis.json', 'section-storyboard.json', 'creative-mix.json', 'review.json'].every((f) => files.includes(f)), files.join(', '));
   const r = await checkWorkflow(d, { stages: [1, 2, 4, 7], imagesModule: PASS });
   for (const n of [1, 2, 4, 7]) check(`templates · an unfilled stage ${n} template fails`, errs(r.stages[n]).length > 0);
 }

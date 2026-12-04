@@ -4,14 +4,17 @@
  *   npm run workflow -- <project> [--stage N[,M]] [--gate implementation|done] [--dir <dna-dir>] [--json]
  *
  *   --stage N        check one stage (1 requirements · 2 references · 3 images ·
- *                    4 storyboard · 6 visual QA · 7 review); repeatable or comma-separated
+ *                    4 composition: storyboard + creative mix · 6 visual QA · 7 review);
+ *                    repeatable or comma-separated
  *   --gate implementation   stages 1–4 must have zero errors
- *   --gate done             stages 1–4, 6 and 7, and no open defect
+ *   --gate done             stages 1–4, 6 and 7, no open defect, and no creative-mix
+ *                           resource still "selected" for implementation
  *   --dir <path>     the artifact folder, if not <project>/dna (resolved from the cwd)
  *   --json           machine-readable result on stdout
  *
  * Without --stage or --gate every stage is checked. Exit 1 on any error; warnings
- * never fail. Checks structure and traceability, not taste.
+ * never fail. Checks structure and traceability, not taste. Creative-mix resource ids
+ * resolve against the registry (lib/registry.mjs; DNA_REGISTRY_PATH overrides the file).
  * The validators live in lib/workflow.mjs. */
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -47,7 +50,7 @@ const code = exitCodeOf(result.findings);
 if (json) {
   console.log(JSON.stringify({
     project: result.root, dna: result.dnaDir, gate,
-    stages: Object.fromEntries(Object.entries(result.stages).map(([n, f]) => [n, { name: STAGES[n].name, artifact: STAGES[n].file, findings: f }])),
+    stages: Object.fromEntries(Object.entries(result.stages).map(([n, f]) => [n, { name: STAGES[n].name, artifact: STAGES[n].file, artifacts: STAGES[n].files ?? [STAGES[n].file], findings: f }])),
     errors: errorsOf(result.findings).length, warnings: warningsOf(result.findings).length,
     open: code === 0,
   }, null, 2));
@@ -57,7 +60,7 @@ if (json) {
   if (onlyFive) console.log('\nstage 5 (implementation) has no artifact of its own; it opens when --gate implementation passes.');
   for (const n of ALL_STAGES) {
     if (!result.stages[n]) continue;
-    printFindings(result.stages[n], { title: `stage ${n} · ${STAGES[n].name} — ${STAGES[n].file}` });
+    printFindings(result.stages[n], { title: `stage ${n} · ${STAGES[n].name} — ${(STAGES[n].files ?? [STAGES[n].file]).join(' + ')}` });
   }
   if (gate) console.log(`\n${gate} gate: ${code ? 'CLOSED' : 'OPEN'} (stages ${GATES[gate].join(', ')})`);
   else if (!onlyFive) console.log(`\n${errorsOf(result.findings).length} error(s), ${warningsOf(result.findings).length} warning(s) across ${Object.keys(result.stages).length} stage(s)`);

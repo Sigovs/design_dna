@@ -1,0 +1,39 @@
+{
+  "project": {
+    "name": "",
+    "industry": "",
+    "audience": "",
+    "objectives": [""],
+    "emotion": "",
+    "stack": "",
+    "constraints": [],
+    "scope": ""
+  },
+  "inheritanceCheck": {
+    "previousProjects": [{ "name": "", "patternsNotToInherit": [""] }],
+    "notes": ""
+  },
+  "directions": [
+    { "id": "", "name": "", "composition": "", "imageTreatment": "", "typography": "", "navigation": "", "contentRhythm": "", "interactionModel": "", "motionLanguage": "", "mix": {} },
+    { "id": "", "name": "", "composition": "", "imageTreatment": "", "typography": "", "navigation": "", "contentRhythm": "", "interactionModel": "", "motionLanguage": "", "mix": {} }
+  ],
+  "selectedDirection": "",
+  "selectionReason": "",
+  "mix": {
+    "original-art-direction": "",
+    "editorial-typography-photography": "",
+    "real-design-inspiration": "",
+    "advanced-motion-3d": "",
+    "motion-component-libraries": "",
+    "ui-component-inspiration": "",
+    "functional-components": "",
+    "experimental-effects": ""
+  },
+  "mixRationale": "",
+  "resources": [
+    { "id": "", "status": "", "use": "", "reason": "", "intendedUse": "" }
+  ],
+  "custom": [
+    { "id": "", "description": "", "files": [""], "mobile": "", "reducedMotion": "" }
+  ]
+}

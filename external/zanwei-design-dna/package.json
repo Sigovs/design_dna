@@ -1,0 +1,15 @@
+{
+  "name": "zanwei-design-dna-colors",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "description": "Vendored colour-measurement scripts from github.com/zanwei/design-dna (MIT). Informational tooling only; see PROVENANCE.md.",
+  "scripts": {
+    "test": "node --test scripts/test/color-measurement.test.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}

@@ -31,6 +31,16 @@ spacing are usually fluid.
 minimum size, and which versions exist for dark grounds. A single PNG is a finding, not an asset
 set — say so.
 
+**Raster-only sources** — a raster logo, a screenshot, photographed signage, a PDF with no vector
+fills. Crop tightly to the region that carries the colour (flatten a transparent logo onto its
+real ground first), then measure it:
+`node external/zanwei-design-dna/scripts/measure-colors.mjs <crop.png> --k <n>`. In the ledger,
+"How obtained" records the method, the crop box and `k`; confidence is `measured (raster)`. A
+raster measurement never outranks a vector fill or a computed style — it is the evidence of last
+resort. The output's role labels are guesses; ignore them. `verify.mjs` beside it compares two
+crops of the same region and is information, never a gate. Limits and method:
+`external/zanwei-design-dna/PROVENANCE.md`.
+
 **Fonts.** Record the exact family, the weights and widths actually licensed, and whether the
 licence covers web. A licensed face you cannot legally serve is a blocker to report, not a
 problem to route around silently.
@@ -52,6 +62,7 @@ report the ratios.
 |---|---|---|---|---|
 | `--brand-red` | `#7A0019` | Brandbook_2024.pdf p.12 | vector fill | measured |
 | `--body-face` | Söhne Buch | Brandbook_2024.pdf p.31 | prose | measured |
+| `--sign-red` | `#C4161C` | storefront.jpg | measure-colors, crop 412,96,180,64, k 4 | measured (raster) |
 | `--space-card` | — | — | not defined anywhere in source | **absent** |
 
 `CP1`–`CP7` in `content-provenance` govern this ledger; it exists before any value is used, and

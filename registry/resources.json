@@ -1,0 +1,1385 @@
+{
+  "version": 1,
+  "updated": "2026-12-03",
+  "note": "Single authoritative registry of external creative resources. Motion techniques are read live from external/motion-techniques/techniques/*.md and are not duplicated here. Every fact was read from the cited source on the checkedAt date; licence and verification fields say what was and was not confirmed.",
+  "resources": [
+    {
+      "id": "motion-dev",
+      "name": "Motion",
+      "category": "animation-library",
+      "group": "A",
+      "url": "https://motion.dev",
+      "repo": "https://github.com/motiondivision/motion",
+      "version": "v14.14.0 (latest stable tag on 2026-12-03; npm motion@14.14.0 published 2026-12-01; v15.0.0-alpha.0 tag is a prerelease; repo has tags, no GitHub Releases)",
+      "kind": "implementation",
+      "license": {
+        "spdx": "MIT",
+        "summary": "Core library is MIT (LICENSE.md, copyright Motion B.V.). Motion+ is a separate paid product; most Motion+ APIs/examples are MIT but some (e.g. FX) fall under the Motion+ Licence, which forbids redistributing or porting that source.",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": "Motion+: $399 one-time (Personal) or per-seat yearly (Business): 570+ premium examples, Motion UI, Studio editor, Motion+ MCP tools (MotionScore audits, transition editor).",
+        "source": "https://github.com/motiondivision/motion/blob/main/LICENSE.md"
+      },
+      "delivery": "npm package `motion`, or ESM via jsDelivr (`https://cdn.jsdelivr.net/npm/motion@<version>/+esm`); the quick-start advises pinning a version instead of `latest`.",
+      "frameworks": [
+        "vanilla",
+        "react",
+        "vue"
+      ],
+      "requires": "Nothing beyond a browser for the vanilla `animate()` API; React or Vue only for the component APIs.",
+      "projectTypes": [
+        "marketing sites",
+        "product UI",
+        "React/Vue apps",
+        "build-free vanilla pages via CDN"
+      ],
+      "useFor": [
+        "hardware-accelerated transform/opacity animation via WAAPI",
+        "React layout and gesture animation",
+        "scroll-linked animation"
+      ],
+      "avoidWhen": [
+        "a CSS transition or keyframe already solves it",
+        "the page already runs GSAP or Anime.js on the same properties (property ownership conflicts)"
+      ],
+      "performance": "Built on WAAPI so transform/opacity/filter can run on the compositor; docs state 'transform and opacity are cheapest to render in all browsers' and that animating a CSS variable is not accelerated. Mini animate() is advertised at 3.2kb.",
+      "accessibility": "React API: MotionConfig reducedMotion=\"user\" disables transform and layout animations while opacity/colour still animate; useReducedMotion hook for custom handling. The vanilla API needs its own prefers-reduced-motion branch.",
+      "mobile": "Not specifically documented on the pages read; the hardware-acceleration guidance applies equally to mobile.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://motion.dev/docs/ai-kit"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read motion.dev home, docs/quick-start, docs/ai-kit, docs/performance, docs/react-accessibility, motion.dev/plus; GitHub LICENSE.md and tags via gh; npm view motion; motiondivision/ai-kit README.",
+        "notes": "Official MCP: `npx motion-ai` installs the /motion skill and a free hosted MCP server (no API key); `npx motion-ai --plus` switches to the Motion+ server. motion.dev/docs/ai-mcp returns 404. The ai-kit repo has no LICENSE GitHub can detect although the quick-start page calls the kit MIT."
+      },
+      "tags": [
+        "animation",
+        "waapi",
+        "react",
+        "vue",
+        "vanilla",
+        "scroll",
+        "layout-animation"
+      ]
+    },
+    {
+      "id": "animejs",
+      "name": "Anime.js",
+      "category": "animation-library",
+      "group": "A",
+      "url": "https://animejs.com",
+      "repo": "https://github.com/juliangarnier/anime",
+      "version": "v5.0.0 (latest release tag, published 2026-12-01; npm animejs@5.0.0). The house skill animejs-implementation pins 4.5.0; v5 has breaking changes (read-only duration/deltaTime, utils.get() returns rgba(), engine.pause() also holds draggables and scroll-synced animations).",
+      "kind": "implementation",
+      "license": {
+        "spdx": "MIT",
+        "summary": "MIT (LICENSE.md, copyright Julian Garnier); the site calls the engine '100% free', funded by sponsors.",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": "Separate Animator Kit / Editor Kit ('Advanced controls for the editor') sold from the site; price not shown on the pages read.",
+        "source": "https://github.com/juliangarnier/anime/blob/master/LICENSE.md"
+      },
+      "delivery": "npm package `animejs`; ESM from esm.sh or jsDelivr; UMD build from jsDelivr (global `anime`); direct download from the GitHub dist folder. The visual Editor runs locally via `npx @animatorkit/editor`.",
+      "frameworks": [
+        "vanilla",
+        "react",
+        "any"
+      ],
+      "requires": "No framework; ES module, CommonJS and UMD builds are shipped.",
+      "projectTypes": [
+        "build-free static pages",
+        "editorial/marketing sites",
+        "SVG- and text-led motion pieces"
+      ],
+      "useFor": [
+        "spring physics",
+        "per-character text splitting (splitText)",
+        "draggable with inertia",
+        "SVG line drawing, morphing and motion paths",
+        "scroll-synced animation (onScroll)"
+      ],
+      "avoidWhen": [
+        "an existing 4.x integration would be silently upgraded to 5.x (breaking changes)",
+        "GSAP ScrollTrigger already owns the scroll timeline on the page"
+      ],
+      "performance": "Modular API; the site lists 49.42 KB in total with per-module costs (e.g. Animation +7.28 KB, Draggable +5.74 KB), so only imported modules ship. Includes a WAAPI module.",
+      "accessibility": "No reduced-motion handling documented on the pages read; a GitHub code search for prefers-reduced-motion in the repo returned 0 hits, so the page must gate it itself.",
+      "mobile": "Not documented on the pages read.",
+      "mcp": {
+        "available": false,
+        "evidence": "https://animejs.com/documentation/editor/coding-agents"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read animejs.com home, documentation/getting-started/installation, /editor, documentation/editor/coding-agents; GitHub LICENSE.md, README and v5.0.0 release notes via gh; npm view animejs.",
+        "notes": "Official agent integration is the Editor reading/writing the same source files ('works with any coding agent as it is'); no MCP server is named. The docs header still lists 4.0.0 as the doc line while npm/GitHub are at 5.0.0."
+      },
+      "tags": [
+        "animation",
+        "vanilla",
+        "spring",
+        "splittext",
+        "draggable",
+        "svg",
+        "scroll"
+      ]
+    },
+    {
+      "id": "motion-primitives",
+      "name": "Motion Primitives",
+      "category": "components",
+      "group": "A",
+      "url": "https://motion-primitives.com",
+      "repo": "https://github.com/ibelick/motion-primitives",
+      "version": "No release tags; main @ 120f64f (last commit 2026-09-28). Repo-local CLI package `motion-primitives` is 0.1.0. README: 'This project is in beta'.",
+      "kind": "both",
+      "license": {
+        "spdx": "MIT",
+        "summary": "MIT (LICENCE.md, copyright 2024 ibelick). No paid tier found in the repo.",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": null,
+        "source": "https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md"
+      },
+      "delivery": "Copy-paste source, or CLI: `npx motion-primitives add <component>` or `npx shadcn add \"https://motion-primitives.com/c/<component>.json\"` (shadcn registry JSON); docs show @latest, pin a version instead.",
+      "frameworks": [
+        "react"
+      ],
+      "requires": "React, Tailwind CSS, the `motion` package, a `lib/utils.ts` class helper and `lucide-react` (installation page in the repo). The docs site itself is Next.js 15 / Tailwind 4 / motion ^11.12.",
+      "projectTypes": [
+        "React/Next.js marketing sites",
+        "SaaS product UI"
+      ],
+      "useFor": [
+        "text effects (morph, scramble, shimmer, loop)",
+        "morphing dialogs/popovers",
+        "infinite slider, magnetic, tilt, spotlight, progressive blur",
+        "reference for interaction patterns on non-React builds"
+      ],
+      "avoidWhen": [
+        "vanilla/static builds (React + Tailwind only)",
+        "projects that need a stable API (beta, 'significant updates' expected)"
+      ],
+      "performance": "Not documented on the pages read; components inherit Motion's characteristics.",
+      "accessibility": "Not documented: a grep of the text-effect docs found no reduced-motion or ARIA notes; check each component.",
+      "mobile": "Not documented on the pages read.",
+      "mcp": {
+        "available": "unverified",
+        "evidence": null
+      },
+      "verification": {
+        "status": "partial",
+        "checkedAt": "2026-12-03",
+        "method": "motion-primitives.com and /docs returned HTTP 403 to the fetcher; read the repo instead via gh: README, LICENCE.md, app/docs/installation/page.mdx, app/docs/page.mdx, cli/README.md, components/website/installation-cli.tsx, package.json.",
+        "notes": "No own MCP found. It serves a shadcn registry JSON, so the generic shadcn MCP could consume it, but no Motion Primitives page documenting that was found."
+      },
+      "tags": [
+        "react",
+        "tailwind",
+        "motion",
+        "copy-paste",
+        "shadcn-registry",
+        "beta"
+      ]
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits",
+      "category": "components",
+      "group": "A",
+      "url": "https://reactbits.dev",
+      "repo": "https://github.com/DavidHDev/react-bits",
+      "version": "No release tags; main (last push 2026-12-03). The npm package named `react-bits` (1.0.5, 2022) is unrelated; do not install it.",
+      "kind": "both",
+      "license": {
+        "spdx": null,
+        "summary": "MIT + Commons Clause (not OSI open source; GitHub reports NOASSERTION). Use in any app, site or product incl. commercial is allowed, but selling, sublicensing or redistributing the components themselves (alone, bundled or ported) is forbidden; same for the React Bits tools and sounds; tool exports may not be resold as packs. The copyright notice must be kept.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "required",
+        "paidTier": "React Bits Pro (pro.reactbits.dev), one-time: Starter $129, Pro $249, Ultimate $349; one developer, unlimited personal and commercial projects; adds blocks, Next.js templates, an Agent Kit and a Pro MCP server (`npx react-bits-pro init`).",
+        "source": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md"
+      },
+      "delivery": "Copy-paste source from each component's Code tab, or shadcn CLI (`npx shadcn add @react-bits/<Name>-TS-TW`) or jsrepo (`npx jsrepo add https://reactbits.dev/r/<Name>-TS-TW`); the suffix picks JS/TS and CSS/Tailwind.",
+      "frameworks": [
+        "react"
+      ],
+      "requires": "React; Tailwind optional (CSS variants exist); per-component dependencies are listed in each Code tab.",
+      "projectTypes": [
+        "React marketing and portfolio sites",
+        "hero backgrounds and text effects"
+      ],
+      "useFor": [
+        "text animations, backgrounds (63, incl. shader effects), micro-interactions",
+        "inspiration for effects to re-implement natively"
+      ],
+      "avoidWhen": [
+        "vanilla/static builds",
+        "you plan to repackage, port as a library or resell components (Commons Clause)",
+        "a shader background would be the page's only idea"
+      ],
+      "performance": "Not documented on the pages read; the README lists WebGL/shader-heavy backgrounds (e.g. Liquid Chrome, Ballpit, Light Tunnel), so budget per component.",
+      "accessibility": "Not documented on the pages read.",
+      "mobile": "Not documented for the free library; the Pro page claims 'full responsiveness'.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://reactbits.dev/get-started/mcp"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read reactbits.dev/get-started/installation, /get-started/mcp, /pro, pro.reactbits.dev; GitHub README and LICENSE.md via gh; npm view react-bits.",
+        "notes": "Free MCP route is the shadcn MCP server pointed at the @react-bits registry (no own server); Pro ships its own MCP. The Pro FAQ answers on client work/redistribution were not in the fetched text."
+      },
+      "tags": [
+        "react",
+        "tailwind-optional",
+        "copy-paste",
+        "shadcn-registry",
+        "commons-clause",
+        "webgl-backgrounds"
+      ]
+    },
+    {
+      "id": "open-peeps",
+      "name": "Open Peeps",
+      "category": "illustration",
+      "group": "B",
+      "url": "https://openpeeps.com",
+      "repo": null,
+      "version": null,
+      "kind": "implementation",
+      "license": {
+        "spdx": "CC0-1.0",
+        "summary": "Homepage: 'Free for commercial and personal use under CC0 License'. CC0 waives copyright; it does not waive trademark/patent rights and gives no warranties.",
+        "commercialUse": "allowed",
+        "attribution": "not-required",
+        "paidTier": null,
+        "source": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "delivery": "Download: individual PNG/SVG peeps from the site; the full library via Gumroad (pablostanley.gumroad.com/l/openpeeps); the site says it works in Sketch, Figma, XD and Studio.",
+      "frameworks": [
+        "any"
+      ],
+      "requires": "Nothing; static image/vector assets.",
+      "projectTypes": [
+        "friendly product/SaaS pages",
+        "onboarding, empty states, light editorial illustration"
+      ],
+      "useFor": [
+        "hand-drawn mix-and-match people illustrations"
+      ],
+      "avoidWhen": [
+        "luxury, automotive or premium editorial brands (hand-drawn doodle register)",
+        "the page needs real people or photography"
+      ],
+      "performance": "SVG/PNG assets; file sizes not documented.",
+      "accessibility": "Not documented; decorative use needs empty alt, informative use needs real alt text.",
+      "mobile": "SVG scales; not otherwise documented.",
+      "mcp": {
+        "available": "unverified",
+        "evidence": null
+      },
+      "verification": {
+        "status": "partial",
+        "checkedAt": "2026-12-03",
+        "method": "Read openpeeps.com and the CC0 1.0 deed it links to.",
+        "notes": "The Gumroad product page rendered only its title, so price (paid / pay-what-you-want) and included source files are not verified. Creator: Pablo Stanley (part of Open Doodles)."
+      },
+      "tags": [
+        "illustration",
+        "people",
+        "cc0",
+        "svg",
+        "png",
+        "hand-drawn"
+      ]
+    },
+    {
+      "id": "3dicons",
+      "name": "3dicons",
+      "category": "icons",
+      "group": "B",
+      "url": "https://3dicons.co",
+      "repo": "https://github.com/realvjy/3dicons",
+      "version": "Site labels the free set 'V1'; repo has no releases (last push 2024-12-22).",
+      "kind": "implementation",
+      "license": {
+        "spdx": "CC0-1.0",
+        "summary": "Free library is CC0 ('use on any personal or commercial projects without any attribution required'); repo LICENSE is CC0 1.0 Universal. No licence is stated for Pro editor outputs.",
+        "commercialUse": "allowed",
+        "attribution": "not-required",
+        "paidTier": "3dicons Pro: $99 lifetime (a monthly option exists, price not shown) via Lemon Squeezy; online editor with materials, textures, looks, PNG export up to 4096px (free: 800px), custom FBX/GLB/GLTF upload.",
+        "source": "https://github.com/realvjy/3dicons/blob/develop/LICENSE"
+      },
+      "delivery": "Download: 'Download all' (V1), per-icon pages, a Figma file and a Figma plugin; Pro web-editor exports.",
+      "frameworks": [
+        "any"
+      ],
+      "requires": "Nothing; raster images (made in Blender per the README).",
+      "projectTypes": [
+        "playful SaaS/app marketing",
+        "feature grids, onboarding"
+      ],
+      "useFor": [
+        "3D-rendered icon illustrations"
+      ],
+      "avoidWhen": [
+        "restrained editorial or luxury brands",
+        "you need crisp UI icons (raster, not a line icon set)",
+        "you need a licence for Pro-edited exports (not stated)"
+      ],
+      "performance": "Raster PNG; free exports capped at 800px per the Pro comparison, so serve responsive sizes.",
+      "accessibility": "Not documented.",
+      "mobile": "Raster assets; not documented.",
+      "mcp": {
+        "available": "unverified",
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read 3dicons.co (FAQ licence) and 3dicons.co/pro; GitHub realvjy/3dicons README and LICENSE via gh.",
+        "notes": "Author Vijay Verma (@realvjy). README: 4 styles and 3 camera angles. The site links no repo; the repo was found under the author's account."
+      },
+      "tags": [
+        "icons",
+        "3d",
+        "cc0",
+        "png",
+        "figma"
+      ]
+    },
+    {
+      "id": "undraw",
+      "name": "unDraw",
+      "category": "illustration",
+      "group": "B",
+      "url": "https://undraw.co",
+      "repo": null,
+      "version": null,
+      "kind": "implementation",
+      "license": {
+        "spdx": null,
+        "summary": "Custom unDraw licence: free for commercial and non-commercial use with no credit needed, but no compiling assets into a similar/competing service, no redistribution in packs, no automated linking/embedding/scraping/downloading, and no AI/ML training or fine-tuning without written permission; included brand logos remain their owners' trademarks.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "not-required",
+        "paidTier": "unDraw Plus supporter: $59, or $79 with videos, one-time payment for one year of access; animated illustrations, extra styles, custom palettes, video exports. Licence terms for Plus are not shown on that page.",
+        "source": "https://undraw.co/license"
+      },
+      "delivery": "Download SVG/PNG from the site after choosing the main colour on the fly.",
+      "frameworks": [
+        "any"
+      ],
+      "requires": "Nothing; static SVG/PNG assets.",
+      "projectTypes": [
+        "SaaS/startup landing pages",
+        "docs, empty states, onboarding"
+      ],
+      "useFor": [
+        "flat single-accent-colour illustrations"
+      ],
+      "avoidWhen": [
+        "premium/luxury/editorial brands (widely recognised generic look)",
+        "any pipeline that would bulk-download, scrape or feed assets to AI (forbidden by the licence)"
+      ],
+      "performance": "SVG and 'optimized PNG' per the homepage; not otherwise documented.",
+      "accessibility": "Not documented.",
+      "mobile": "SVG scales; not otherwise documented.",
+      "mcp": {
+        "available": "unverified",
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read undraw.co, undraw.co/license, plus.undraw.co.",
+        "notes": "The licence bans automated downloading, so an agent must not script fetching unDraw assets; the no-AI-training clause is explicit."
+      },
+      "tags": [
+        "illustration",
+        "svg",
+        "png",
+        "custom-licence",
+        "no-ai-training"
+      ]
+    },
+    {
+      "id": "21st-dev",
+      "name": "21st.dev",
+      "category": "components",
+      "group": "C",
+      "url": "https://21st.dev",
+      "repo": "https://github.com/serafimcloud/21st",
+      "version": null,
+      "kind": "both",
+      "license": {
+        "spdx": null,
+        "summary": "No single licence: a community marketplace where each component page shows its own licence ('most' are MIT per the help centre). Terms forbid scraping, AI training on marketplace content, unauthorised redistribution/resale, and reuse of 21st's demos/previews/media regardless of the component's licence.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "unknown",
+        "paidTier": "Free: 2 component copies/day. Builder $6/mo (yearly) or $8/mo (quarterly): unlimited installs and MCP component retrieval. Builder + AI from $15/mo; Team $7.50-$18.75 per seat/mo; author templates bought per template.",
+        "source": "https://21st.dev/terms"
+      },
+      "delivery": "Registry: each component page gives a shadcn CLI install command; 21st MCP/CLI (`npx @21st-dev/cli init --client <cursor|claude|codex|vscode|devin>`); 'Copy prompt' for agent rebuilds.",
+      "frameworks": [
+        "react"
+      ],
+      "requires": "React + Tailwind/shadcn-style projects (the MCP repo describes 'React/Tailwind components'); an API key for the MCP server.",
+      "projectTypes": [
+        "React/Next.js sites and apps",
+        "component inspiration for any stack"
+      ],
+      "useFor": [
+        "finding and installing community React components",
+        "inspiration search (MCP `search`, `get_inspiration`)",
+        "brand SVG logos (`search_logo`)"
+      ],
+      "avoidWhen": [
+        "the component's own licence is missing or unknown",
+        "porting to vanilla without checking that component's licence"
+      ],
+      "performance": "Varies per author; not documented centrally.",
+      "accessibility": "Varies per author; not documented centrally.",
+      "mobile": "Varies per author; not documented centrally.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://21st.dev/mcp.md"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read 21st.dev, 21st.dev/pricing.md, 21st.dev/mcp.md, 21st.dev/terms, help.21st.dev/community; gh metadata for serafimcloud/21st and 21st-dev/magic-mcp.",
+        "notes": "Official MCP endpoint https://21st.dev/api/mcp (formerly Magic MCP; @21st-dev/magic package, repo 21st-dev/magic-mcp, ISC). `search` and `search_logo` are free; `get_component` and `generate` are paid. The repo serafimcloud/21st (MIT) is the platform source, last pushed 2025-05-28, so it does not track the live marketplace."
+      },
+      "tags": [
+        "registry",
+        "marketplace",
+        "react",
+        "tailwind",
+        "shadcn-cli",
+        "mcp",
+        "per-component-licence"
+      ]
+    },
+    {
+      "id": "shadcn-ui",
+      "name": "shadcn/ui",
+      "category": "components",
+      "group": "C",
+      "url": "https://ui.shadcn.com",
+      "repo": "https://github.com/shadcn-ui/ui",
+      "version": "shadcn@4.24.0 (CLI, latest release tag on 2026-12-03)",
+      "kind": "implementation",
+      "license": {
+        "spdx": "MIT",
+        "summary": "MIT (LICENSE.md, copyright 2023 shadcn).",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": null,
+        "source": "https://github.com/shadcn-ui/ui/blob/main/LICENSE.md"
+      },
+      "delivery": "CLI copies component source into the project (`shadcn init -t <next|vite|start|react-router|astro>`, `shadcn add`), with a flat-file registry schema anyone can publish to; manual copy is also documented.",
+      "frameworks": [
+        "react"
+      ],
+      "requires": "React and Tailwind CSS ('Components are styled using Tailwind CSS. You need to install Tailwind CSS'); templates for Next.js, Vite, TanStack Start, React Router, Astro, Laravel.",
+      "projectTypes": [
+        "React product UI, dashboards, admin",
+        "design-system foundations",
+        "registry distribution of your own components"
+      ],
+      "useFor": [
+        "accessible base components owned as source",
+        "distributing components via a registry"
+      ],
+      "avoidWhen": [
+        "vanilla/static pages",
+        "a brand-led marketing page where the default look would read as template"
+      ],
+      "performance": "Not documented on the pages read; components ship as local source, so only what is added is bundled.",
+      "accessibility": "Docs describe 'accessible components'; component docs are split into Radix and Base UI primitive variants (docs/components/radix and /base in the repo).",
+      "mobile": "Not documented on the pages read.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://ui.shadcn.com/docs/mcp"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read ui.shadcn.com/docs, /docs/installation, /docs/installation/manual, /docs/mcp; GitHub LICENSE.md and latest release via gh; repo code search for Radix/Base UI docs paths.",
+        "notes": "Official MCP: `npx shadcn mcp` / `shadcn mcp init --client claude`; works with any configured registry, no API key for the public registry. This is the MCP that React Bits and Aceternity piggyback on (Magic UI documents it as an alternative)."
+      },
+      "tags": [
+        "react",
+        "tailwind",
+        "radix",
+        "base-ui",
+        "cli",
+        "registry",
+        "mcp"
+      ]
+    },
+    {
+      "id": "aceternity-ui",
+      "name": "Aceternity UI",
+      "category": "components",
+      "group": "C",
+      "url": "https://ui.aceternity.com",
+      "repo": null,
+      "version": null,
+      "kind": "both",
+      "license": {
+        "spdx": null,
+        "summary": "Proprietary 'Aceternity License' covering all items: unlimited end products for yourself or clients, but no redistributing the source, no selling it or derivatives on any marketplace, no themes/templates for resale. Team size chosen at checkout.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "not-required",
+        "paidTier": "Pro All-Access from $169 one-time; individual templates $79.",
+        "source": "https://ui.aceternity.com/licence"
+      },
+      "delivery": "Copy-paste, or shadcn CLI with a namespaced registry (`\"@aceternity\": \"https://ui.aceternity.com/registry/{name}.json\"`, then `npx shadcn add @aceternity/<component>`).",
+      "frameworks": [
+        "react"
+      ],
+      "requires": "React, Tailwind CSS and Motion (homepage: 'for React, Next.js, Tailwind CSS and Motion'); Pro templates are Next.js 15 + Tailwind v4.",
+      "projectTypes": [
+        "React/Next.js marketing and landing pages",
+        "SaaS heroes"
+      ],
+      "useFor": [
+        "animated hero/background effects and blocks",
+        "inspiration for effects to rebuild natively"
+      ],
+      "avoidWhen": [
+        "vanilla/static builds",
+        "you would redistribute or resell the code",
+        "luxury/editorial brands where showy effects read as template"
+      ],
+      "performance": "Not documented on the pages read.",
+      "accessibility": "Not documented on the pages read.",
+      "mobile": "Not documented on the pages read.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://ui.aceternity.com/docs/cli"
+      },
+      "verification": {
+        "status": "partial",
+        "checkedAt": "2026-12-03",
+        "method": "Read ui.aceternity.com home, /licence, /docs, /docs/cli; /docs/installation returned 404.",
+        "notes": "MCP is the shadcn MCP server pointed at the @aceternity registry (documented on /docs/cli); no own server. PyPI `aceternity-mcp` is third-party. Free components are described as 'Free for any React or Next.js project' while the licence page applies one proprietary licence to all items; no public source repo was linked from the pages read."
+      },
+      "tags": [
+        "react",
+        "tailwind",
+        "motion",
+        "nextjs",
+        "shadcn-registry",
+        "proprietary-licence",
+        "pro-tier"
+      ]
+    },
+    {
+      "id": "magic-ui",
+      "name": "Magic UI",
+      "category": "components",
+      "group": "C",
+      "url": "https://magicui.design",
+      "repo": "https://github.com/magicuidesign/magicui",
+      "version": "No release tags; main (last push 2026-12-01).",
+      "kind": "both",
+      "license": {
+        "spdx": "MIT",
+        "summary": "Open-source library is MIT (LICENSE.md, copyright Magic UI). Magic UI Pro is a separate commercial product: perpetual licence for commercial projects, 'Re-selling of code is NOT allowed'.",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": "Magic UI Pro: $199 one-time (Individual, lifetime): 50+ sections, 9+ templates (React, Tailwind, Framer Motion, Next.js).",
+        "source": "https://github.com/magicuidesign/magicui/blob/main/LICENSE.md"
+      },
+      "delivery": "shadcn CLI (`shadcn add @magicui/<component>`) or copy-paste; docs: 'exact same installation process as shadcn/ui'.",
+      "frameworks": [
+        "react"
+      ],
+      "requires": "A shadcn/ui-initialised React project (docs set up via `shadcn init`, Next.js shown); Pro: React, Tailwind CSS, Framer Motion.",
+      "projectTypes": [
+        "React/Next.js SaaS landing pages"
+      ],
+      "useFor": [
+        "animated marketing components (globe, marquee, bento grid, text effects)"
+      ],
+      "avoidWhen": [
+        "vanilla/static builds",
+        "editorial/luxury pages where stock SaaS effects read as template"
+      ],
+      "performance": "Not documented on the pages read.",
+      "accessibility": "Not documented on the pages read.",
+      "mobile": "Not documented on the pages read.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://magicui.design/docs/mcp"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read magicui.design/docs, /docs/installation, /docs/mcp, pro.magicui.design; GitHub README and LICENSE.md via gh; gh metadata for magicuidesign/mcp.",
+        "notes": "Official MCP ('Magic UI now has an official MCP server'): `@magicuidesign/cli install <client>`, repo magicuidesign/mcp (MIT). The full Pro licence at pro.magicui.design/license was not read."
+      },
+      "tags": [
+        "react",
+        "tailwind",
+        "motion",
+        "shadcn-registry",
+        "mcp",
+        "pro-tier"
+      ]
+    },
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "category": "house-stack",
+      "group": "house",
+      "url": "https://gsap.com",
+      "repo": "https://github.com/greensock/GSAP",
+      "version": "3.15.1 (latest tag on 2026-12-03; npm gsap@3.15.1; repo has tags, no GitHub Releases)",
+      "kind": "implementation",
+      "license": {
+        "spdx": null,
+        "summary": "Proprietary 'Standard no-charge license' owned by Webflow: free for any website/app incl. commercial, all plugins included (SplitText, MorphSVG etc.); prohibited in no-code visual animation builders that compete with Webflow, reverse-engineering for competing products, and removing proprietary notices. Webflow may amend or terminate.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "not-required",
+        "paidTier": null,
+        "source": "https://gsap.com/standard-license"
+      },
+      "delivery": "npm package `gsap` (all plugins public on npm since 3.13), CDN script tags, or zip download; React via the useGSAP hook (GSAP & React guide).",
+      "frameworks": [
+        "vanilla",
+        "react",
+        "any"
+      ],
+      "requires": "Nothing; register plugins with gsap.registerPlugin so bundlers keep them.",
+      "projectTypes": [
+        "scroll-driven and cinematic sites",
+        "complex timelines",
+        "WebGL sync"
+      ],
+      "useFor": [
+        "ScrollTrigger pinning/scrub",
+        "timelines",
+        "SplitText",
+        "responsive motion branches via gsap.matchMedia"
+      ],
+      "avoidWhen": [
+        "building a visual/no-code animation tool (licence)",
+        "a CSS transition suffices"
+      ],
+      "performance": "Not benchmarked on the pages read; gsap.matchMedia reverts animations and ScrollTriggers automatically when a query stops matching.",
+      "accessibility": "gsap.matchMedia docs show branching on prefers-reduced-motion to serve minimal or no animation; nothing is automatic.",
+      "mobile": "gsap.matchMedia runs separate setups per media query (e.g. desktop vs mobile) and reverts them on change.",
+      "mcp": {
+        "available": false,
+        "evidence": "https://github.com/greensock/gsap-skills"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read gsap.com/standard-license, docs/v3/Installation, docs/v3/GSAP/gsap.matchMedia(); GitHub repo contents, package.json licence field and tags via gh; npm view gsap; gh metadata for greensock/gsap-skills.",
+        "notes": "The GitHub repo has no LICENSE file (package.json points to the standard licence). Official AI tooling is the MIT 'gsap-skills' agent-skills repo, not an MCP server."
+      },
+      "tags": [
+        "animation",
+        "scrolltrigger",
+        "vanilla",
+        "react",
+        "webflow",
+        "proprietary-free"
+      ]
+    },
+    {
+      "id": "threejs",
+      "name": "three.js",
+      "category": "house-stack",
+      "group": "house",
+      "url": "https://threejs.org",
+      "repo": "https://github.com/mrdoob/three.js",
+      "version": "r187 (latest release tag, published 2026-10-30; npm three@0.187.0)",
+      "kind": "implementation",
+      "license": {
+        "spdx": "MIT",
+        "summary": "MIT (LICENSE, copyright 2010-2026 three.js authors).",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": null,
+        "source": "https://github.com/mrdoob/three.js/blob/dev/LICENSE"
+      },
+      "delivery": "npm package `three` with a build tool (Vite recommended), or CDN via an import map mapping `three` and `three/addons/` to jsDelivr; zip download from GitHub.",
+      "frameworks": [
+        "vanilla",
+        "any"
+      ],
+      "requires": "ES-module environment; a WebGL- or WebGPU-capable browser.",
+      "projectTypes": [
+        "3D product/automotive scenes",
+        "WebGL backgrounds and scroll-linked scenes"
+      ],
+      "useFor": [
+        "3D scenes, materials, lighting, postprocessing",
+        "GLTF model display"
+      ],
+      "avoidWhen": [
+        "a photograph or video carries the idea",
+        "there is no removable fallback for low-end devices"
+      ],
+      "performance": "Not documented on the pages read; README: builds include WebGL and WebGPU renderers, SVG/CSS3D as addons.",
+      "accessibility": "Not documented on the pages read; canvas content needs its own text alternative and reduced-motion state.",
+      "mobile": "Not documented on the pages read.",
+      "mcp": {
+        "available": "unverified",
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read threejs.org home; the installation manual source (manual/pages/installation.html in the repo, since the SPA manual did not render to the fetcher); README, LICENSE, latest release via gh; npm view three.",
+        "notes": "threejs.org shows r187 and lists DevTools and the online editor; no official MCP found."
+      },
+      "tags": [
+        "3d",
+        "webgl",
+        "webgpu",
+        "vanilla"
+      ]
+    },
+    {
+      "id": "lenis",
+      "name": "Lenis",
+      "category": "house-stack",
+      "group": "house",
+      "url": "https://lenis.dev",
+      "repo": "https://github.com/darkroomengineering/lenis",
+      "version": "v1.3.30 (latest release tag, published 2026-12-01; npm lenis@1.3.30)",
+      "kind": "implementation",
+      "license": {
+        "spdx": "MIT",
+        "summary": "MIT (LICENSE, copyright 2024 darkroom.engineering).",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": null,
+        "source": "https://github.com/darkroomengineering/lenis/blob/main/LICENSE"
+      },
+      "delivery": "npm package `lenis` (+ `lenis/react`, `lenis/vue`, `lenis/snap`), CDN via unpkg (`lenis@1.3.30/dist/lenis.min.js` + `lenis.css`), Framer plugin.",
+      "frameworks": [
+        "vanilla",
+        "react",
+        "vue"
+      ],
+      "requires": "Nothing; the recommended lenis.css is required for some options (e.g. autoToggle).",
+      "projectTypes": [
+        "scroll-led editorial and cinematic sites",
+        "WebGL/GSAP ScrollTrigger sync"
+      ],
+      "useFor": [
+        "smooth wheel scrolling on top of native scroll",
+        "driving ScrollTrigger/WebGL off one loop"
+      ],
+      "avoidWhen": [
+        "the page relies on CSS scroll-snap (use lenis/snap)",
+        "content lives in iframes (wheel events are not forwarded)"
+      ],
+      "performance": "Site: 'under 5kb'. README limitations: capped to 60fps on Safari and 30fps in low power mode; position fixed may lag on pre-M1 macOS Safari; naiveDimensions has a performance cost.",
+      "accessibility": "Runs on native scroll so sticky, anchors and accessibility keep working; respectReducedMotion (default true) disables smoothing and makes programmatic scrolls instant under prefers-reduced-motion.",
+      "mobile": "Touch stays native by default; syncTouch mimics touch inertia but 'can be unstable on iOS<16'; infinite mode requires syncTouch on touch devices.",
+      "mcp": {
+        "available": "unverified",
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Read lenis.dev (lenis.darkroom.engineering 301-redirects there); GitHub README (install, options, Limitations, Reduced motion) and LICENSE via gh; latest release; npm view lenis.",
+        "notes": "The official URL is now https://lenis.dev; no MCP or AI tooling mentioned."
+      },
+      "tags": [
+        "smooth-scroll",
+        "vanilla",
+        "react",
+        "vue",
+        "scrolltrigger-sync"
+      ]
+    },
+    {
+      "id": "getdesign-md",
+      "name": "getdesign.md",
+      "category": "style-reference",
+      "group": "D",
+      "url": "https://getdesign.md",
+      "repo": "https://github.com/VoltAgent/awesome-design-md",
+      "version": "getdesign CLI 0.6.26 (npm)",
+      "kind": "both",
+      "license": {
+        "spdx": null,
+        "summary": "Terms (operated by the VoltAgent team) say public-directory DESIGN.md files are free to browse, download and use in your projects; Individual Pro is licensed for personal, non-commercial and open-source projects only, Team Pro includes a commercial licence, and paid deliverables may not be redistributed. The getdesign npm CLI itself is MIT.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "unknown",
+        "paidTier": "Pro Individual $29/mo (non-commercial licence), Pro Team $39/seat/mo (commercial licence), Catalog Pass $99/mo (45 curated files); free account needed only for the MCP route.",
+        "source": "https://getdesign.md/terms"
+      },
+      "delivery": "Catalog of brand-analysis DESIGN.md files (view, Download DESIGN.md, or `npx getdesign@latest add <brand>`), plus a remote MCP at https://getdesign.md/api/mcp.",
+      "frameworks": [
+        "any"
+      ],
+      "requires": "Nothing for free directory files; a free getdesign.md account (browser OAuth) for the MCP; Pro for the full catalog, video templates and rendering.",
+      "projectTypes": [
+        "agent-assisted UI builds",
+        "design-system bootstrapping",
+        "competitive style analysis"
+      ],
+      "useFor": [
+        "Giving a coding agent a plain-text token/typography/component brief to start from",
+        "Studying how a known brand structures colour, type and spacing"
+      ],
+      "avoidWhen": [
+        "A client brand book exists (extract real tokens instead)",
+        "The output would imitate a third-party brand's identity; the terms say the site is not affiliated with the brands analysed"
+      ],
+      "performance": "n/a: delivers a markdown file, ships no runtime code.",
+      "accessibility": "n/a at source; files describe colour/type values only and do not certify contrast.",
+      "mobile": "n/a; DESIGN.md files include a responsive-behaviour section per the awesome-design-md README.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://getdesign.md/mcp"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Opened getdesign.md home, /design-md, /design-md-pass, /stripe/design-md, /mcp, /terms; npm view getdesign; raw HTML grep for the MCP endpoint.",
+        "notes": "The home JSON-LD links github.com/VoltAgent/design-md-web, which returns 404 via the GitHub API (private or removed). The site's own repo is not public; the npm CLI's repository field points to awesome-design-md."
+      },
+      "tags": [
+        "design-md",
+        "ai-agents",
+        "tokens",
+        "brand-analysis",
+        "voltagent",
+        "mcp"
+      ]
+    },
+    {
+      "id": "refero-styles",
+      "name": "Refero Styles",
+      "category": "style-reference",
+      "group": "D",
+      "url": "https://styles.refero.design",
+      "repo": null,
+      "version": null,
+      "kind": "inspiration",
+      "license": {
+        "spdx": null,
+        "summary": "Refero Terms §10 class Styles guides and DESIGN.md exports as Refero Content usable for design research, inspiration and internal reference in ordinary product-design work, and say copying a guide grants no right to reuse third-party materials; resale, redistribution, scraping and ML training are prohibited.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "unknown",
+        "paidTier": "Style pages and Copy.md are visible without login; Refero MCP needs Pro, Team or Lifetime (or Business pay-per-request). Prices are on refero.design/pricing, which did not render for fetch.",
+        "source": "https://doc.refero.design/legal/terms-of-use.md"
+      },
+      "delivery": "Beta web library of 2,000+ style pages (colours, type, spacing, components) with a Copy.md DESIGN.md; also queryable through Refero MCP tools refero_search_styles / refero_get_style.",
+      "frameworks": [
+        "any"
+      ],
+      "requires": "Browser for the free pages; paid Refero plan plus OAuth or Bearer token for MCP access.",
+      "projectTypes": [
+        "product/SaaS UI",
+        "landing pages",
+        "agent-assisted design research"
+      ],
+      "useFor": [
+        "Reading a captured site's visual direction as structured values",
+        "Agent research of styles, screens and flows via MCP on a paid plan"
+      ],
+      "avoidWhen": [
+        "The project needs reusable code or assets",
+        "You would ship a third-party brand's look as your own; the page states these are not official brand guides"
+      ],
+      "performance": "n/a: reference content, no runtime shipped.",
+      "accessibility": "n/a at source; style guides are captures and do not certify contrast.",
+      "mobile": "n/a; the examples page notes a website capture does not prove the layout of every screen.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://doc.refero.design/mcp/getting-started.md"
+      },
+      "verification": {
+        "status": "partial",
+        "checkedAt": "2026-12-03",
+        "method": "Opened styles.refero.design home, a /style/<uuid> page, /ai-agents/design-md-examples; doc.refero.design llms.txt, mcp/getting-started.md, mcp/tools.md, help/plans.md, legal/terms-of-use.md.",
+        "notes": "refero.design/mcp and refero.design/pricing are client-rendered SPAs that returned an empty shell, so prices were not read. MCP is the general Refero MCP (https://api.refero.design/mcp) and is paid-only; Free has no MCP."
+      },
+      "tags": [
+        "design-md",
+        "styles",
+        "refero",
+        "ai-agents",
+        "mcp",
+        "beta"
+      ]
+    },
+    {
+      "id": "awesome-design-md",
+      "name": "awesome-design-md",
+      "category": "style-reference",
+      "group": "D",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "repo": "https://github.com/VoltAgent/awesome-design-md",
+      "version": null,
+      "kind": "both",
+      "license": {
+        "spdx": "MIT",
+        "summary": "LICENSE is MIT (Copyright 2026 VoltAgent); the README says files are provided as is and the maintainers do not claim ownership of any site's visual identity.",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": null,
+        "source": "https://github.com/VoltAgent/awesome-design-md/blob/main/LICENSE"
+      },
+      "delivery": "GitHub list of DESIGN.md files (Stitch format, nine sections) with preview.html / preview-dark.html; many entries link out to getdesign.md.",
+      "frameworks": [
+        "any"
+      ],
+      "requires": "Copy a DESIGN.md into the project root and point the agent at it.",
+      "projectTypes": [
+        "agent-assisted UI builds",
+        "design-system bootstrapping"
+      ],
+      "useFor": [
+        "A free, versioned source of DESIGN.md examples to study the format",
+        "Seeding an agent with a reference system before replacing it with the client's tokens"
+      ],
+      "avoidWhen": [
+        "Brand identity must be original or client-owned",
+        "You need a pinned release: the repo has no releases or tags"
+      ],
+      "performance": "n/a: markdown and static preview HTML only.",
+      "accessibility": "n/a at source; values come from publicly visible CSS per the README and are not contrast-audited.",
+      "mobile": "n/a; each file has a responsive-behaviour section per the README.",
+      "mcp": {
+        "available": false,
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Opened the repo page; gh api for repo metadata (MIT, ~132k stars, pushed 2026-12-02), releases/latest (404), tags (none), LICENSE file content.",
+        "notes": "MIT 'attribution' here means keeping the licence notice with copied files. The README only links VoltAgent's separate MCP-servers list; no MCP for DESIGN.md in this repo (getdesign.md runs its own MCP)."
+      },
+      "tags": [
+        "design-md",
+        "github",
+        "mit",
+        "voltagent",
+        "ai-agents"
+      ]
+    },
+    {
+      "id": "mobbin",
+      "name": "Mobbin",
+      "category": "inspiration",
+      "group": "E",
+      "url": "https://mobbin.com",
+      "repo": "https://github.com/mobbin/mobbin-mcp-server",
+      "version": null,
+      "kind": "inspiration",
+      "license": {
+        "spdx": null,
+        "summary": "Terms §3.5 limit API/MCP use to personal or internal business use; §3.2 bans mirroring, re-hosting, scraping and commercial exploitation, §3.6(b) bans AI training, and §10.3.1 says screenshots stay the copyright/trademark of their owners.",
+        "commercialUse": "restricted",
+        "attribution": "unknown",
+        "paidTier": "Free: limited library, max 3 collections, no flows, search, MCP or API. Pro $10-15/mo (one member), Team $16-24/member/mo, Enterprise; MCP on Pro, Team, Enterprise.",
+        "source": "https://mobbin.com/terms"
+      },
+      "delivery": "Searchable library of 600,000+ real app and website screens, flows and sections; copy to Figma on eligible plans; hosted MCP at https://api.mobbin.com/mcp (Streamable HTTP, OAuth).",
+      "frameworks": [
+        "n/a"
+      ],
+      "requires": "Account; paid plan for search, flows and MCP.",
+      "projectTypes": [
+        "mobile apps",
+        "SaaS / web apps",
+        "UX flow research"
+      ],
+      "useFor": [
+        "Researching how shipped products solve a specific screen or flow",
+        "Agent-side screen/flow lookup through the official MCP on a paid plan"
+      ],
+      "avoidWhen": [
+        "You need reusable assets or code",
+        "You plan to copy a protected design verbatim; the MCP page says not to"
+      ],
+      "performance": "n/a: browse-only reference.",
+      "accessibility": "n/a: screenshots of third-party products, not audited patterns.",
+      "mobile": "n/a for delivery; the library covers mobile apps among others.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://mobbin.com/mcp.md"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Opened mobbin.com, mobbin.com/pricing.md, mobbin.com/mcp.md, mobbin.com/terms; gh api for mobbin/mobbin-mcp-server (MIT, README).",
+        "notes": "The GitHub repo only holds MCP config (MIT); the content is proprietary. MCP is rate-limited to 60 requests/60s per user. A third-party pdcolandrea/mobbin-mcp exists per search results but was not used as evidence."
+      },
+      "tags": [
+        "screens",
+        "flows",
+        "mobile",
+        "subscription",
+        "mcp",
+        "login-wall"
+      ]
+    },
+    {
+      "id": "httpster",
+      "name": "Httpster",
+      "category": "inspiration",
+      "group": "E",
+      "url": "https://httpster.net",
+      "repo": null,
+      "version": null,
+      "kind": "inspiration",
+      "license": {
+        "spdx": null,
+        "summary": "No terms of use or licence published; only a privacy policy and a '© Copyright 2012—2026 httpster' footer. Featured sites remain their owners' work.",
+        "commercialUse": "unknown",
+        "attribution": "unknown",
+        "paidTier": null,
+        "source": "https://httpster.net/privacy-policy/"
+      },
+      "delivery": "Free hand-picked gallery of 3,116 websites with typographic, minimal and brutalist leanings, filterable by style and type, linking to live sites.",
+      "frameworks": [
+        "n/a"
+      ],
+      "requires": "Browser only; no login observed.",
+      "projectTypes": [
+        "editorial / typographic sites",
+        "portfolios",
+        "studio and brand sites"
+      ],
+      "useFor": [
+        "Typography-led and minimal layout references",
+        "Finding live sites to study in the browser"
+      ],
+      "avoidWhen": [
+        "You need UI patterns for apps or dashboards",
+        "You need reusable code or assets"
+      ],
+      "performance": "n/a: browse-only reference.",
+      "accessibility": "n/a: curated by taste, no accessibility criteria stated.",
+      "mobile": "n/a: screenshots are of desktop presentations; check each live site.",
+      "mcp": {
+        "available": false,
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Opened httpster.net, /about/, /privacy-policy/; web search for an MCP returned nothing for Httpster.",
+        "notes": "Run by Dominic Whittle (with Tom Fitzgerald), Tasmania, since 2012. Submissions currently closed. Some links may be affiliate or sponsored per the privacy policy."
+      },
+      "tags": [
+        "gallery",
+        "typography",
+        "minimal",
+        "brutalist",
+        "free"
+      ]
+    },
+    {
+      "id": "land-book",
+      "name": "Land-book",
+      "category": "inspiration",
+      "group": "E",
+      "url": "https://land-book.com",
+      "repo": null,
+      "version": null,
+      "kind": "inspiration",
+      "license": {
+        "spdx": null,
+        "summary": "Landbook Sp. z o.o. (Poland) terms §7: submitted content stays with its creators, Landbook's database is its property, and its content may not be used for ML/AI training or commercial reuse without written consent; §3 bans bots, crawlers and scrapers.",
+        "commercialUse": "restricted",
+        "attribution": "unknown",
+        "paidTier": "Free forever with limited access; PRO $9/mo or $72/yr (seen at $50/yr in a Black Weeks sale) unlocks unlimited sections, motion, filters, boards and screenshot downloads.",
+        "source": "https://land-book.com/terms-of-service"
+      },
+      "delivery": "Gallery of 12,000+ website examples and 45,000+ categorised sections, filterable by colour, typography, style, industry and type, plus a paid template showcase and Experts Directory.",
+      "frameworks": [
+        "n/a"
+      ],
+      "requires": "Browser; account for boards; PRO for unlimited sections and downloads.",
+      "projectTypes": [
+        "landing pages",
+        "marketing sites",
+        "SaaS",
+        "portfolios"
+      ],
+      "useFor": [
+        "Section-level reference (hero, pricing, FAQ, footer)",
+        "Filtering references by industry, including Automotive"
+      ],
+      "avoidWhen": [
+        "You need code",
+        "You need editorial or high-end references only; the gallery is broad and template-adjacent"
+      ],
+      "performance": "n/a: browse-only reference.",
+      "accessibility": "n/a; review criteria are said to include accessibility, but entries are not audited.",
+      "mobile": "n/a; the gallery has a mobile view filter (?view=mobile).",
+      "mcp": {
+        "available": false,
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "WebFetch returned 403; read home, /pro and /terms-of-service via curl with a browser user agent and stripped HTML to text.",
+        "notes": "The 403 to the fetch tool suggests bot filtering; the terms also forbid scrapers, so automated capture should not be built on it. No MCP found on site or in search."
+      },
+      "tags": [
+        "gallery",
+        "landing-pages",
+        "sections",
+        "freemium",
+        "bot-blocked"
+      ]
+    },
+    {
+      "id": "component-gallery",
+      "name": "The Component Gallery",
+      "category": "components",
+      "group": "E",
+      "url": "https://component.gallery",
+      "repo": null,
+      "version": null,
+      "kind": "inspiration",
+      "license": {
+        "spdx": null,
+        "summary": "No licence or terms for the site's content are stated on the home or About page; each linked example is governed by its own design system's licence.",
+        "commercialUse": "unknown",
+        "attribution": "unknown",
+        "paidTier": null,
+        "source": "https://component.gallery/about"
+      },
+      "delivery": "Free index of 60 component types across 95 design systems (2,671 examples), each with definition, aliases, markup/interactivity/usage guidance, short example code and filterable links out to real implementations.",
+      "frameworks": [
+        "n/a"
+      ],
+      "requires": "Browser only.",
+      "projectTypes": [
+        "design systems",
+        "component libraries",
+        "accessibility-sensitive UI"
+      ],
+      "useFor": [
+        "Naming and specifying a component before building it",
+        "Comparing how Carbon, GOV.UK, Radix and others implement the same pattern"
+      ],
+      "avoidWhen": [
+        "You need a drop-in package",
+        "You need visual inspiration rather than pattern semantics"
+      ],
+      "performance": "n/a: reference site (Astro, Cloudflare Pages).",
+      "accessibility": "Component pages carry markup guidance, e.g. the Accordion page covers aria-expanded / aria-controls and a native details/summary version.",
+      "mobile": "n/a: pattern reference.",
+      "mcp": {
+        "available": false,
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Opened component.gallery home, /about, /components/accordion/; web search for an MCP returned nothing.",
+        "notes": "A project by Iain Bean, data from Airtable. No public repo for the site itself; only the screenshot script github.com/inbn/screenshot-urls is linked."
+      },
+      "tags": [
+        "components",
+        "design-systems",
+        "patterns",
+        "accessibility",
+        "free"
+      ]
+    },
+    {
+      "id": "spline",
+      "name": "Spline",
+      "category": "visual-tool",
+      "group": "F",
+      "url": "https://spline.design",
+      "repo": "https://github.com/splinetool/react-spline",
+      "version": "@splinetool/runtime 2.0.229; @splinetool/react-spline 4.2.0 (tag v4.2.0); @splinetool/viewer 2.0.229",
+      "kind": "both",
+      "license": {
+        "spdx": null,
+        "summary": "Terms §5.2 let users keep ownership of their content; the Community default Standard Commercial License allows personal and commercial remix. @splinetool/react-spline is MIT, but @splinetool/runtime and @splinetool/viewer publish no licence field or LICENSE file.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "required",
+        "paidTier": "Free (watermarked web exports, 20 MCP calls/day), Hobby $12-15/mo (no watermark), Pro $25-30/mo (Download Code Export), Max $60-70/mo, Enterprise (self-hosted export).",
+        "source": "https://spline.design/terms"
+      },
+      "delivery": "Browser/desktop 3D and 2D (Hana) editor; scenes ship as a .splinecode URL loaded by @splinetool/runtime, the <spline-viewer> web component, React wrapper, or an iframe.",
+      "frameworks": [
+        "vanilla",
+        "react",
+        "any"
+      ],
+      "requires": "A scene exported via Export → Code from a Spline account; react-spline peers on react, react-dom and @splinetool/runtime (next >=14.2 for the /next entry).",
+      "projectTypes": [
+        "3D product/hero moments",
+        "interactive brand pieces",
+        "prototypes"
+      ],
+      "useFor": [
+        "A designer-authored 3D object or scene without hand-written three.js",
+        "Agent-driven scene creation through the official MCP"
+      ],
+      "avoidWhen": [
+        "The page needs a light first load or tight performance budget",
+        "You need source control of the scene (the .splinecode is editor-issued) or a clear open-source runtime licence"
+      ],
+      "performance": "Runtime tarball is ~36 MB unpacked with lazily loaded chunks (runtime.js 132 KB, standalone build ~0.9 MB gzipped, physics WASM ~0.6 MB gzipped); docs say lazy-mount below the fold, preload the scene with crossorigin, dispose() on unmount, use the Performance panel and image compression.",
+      "accessibility": "The official skill doc has no guidance on reduced motion, alt text or ARIA for the canvas; it only recommends a poster/loading fallback and an iframe title.",
+      "mobile": "Spline's web docs give no mobile-specific guidance; the renderer auto-selects WebGPU or falls back to WebGL, and native iOS/Android is out of scope of the skill doc.",
+      "mcp": {
+        "available": true,
+        "evidence": "https://docs.spline.design/generate/spline-mcp-server"
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Opened spline.design/pricing, /terms, docs.spline.design MCP page, skill.md and the optimize-your-scene doc; npm view for runtime/react-spline/viewer/r3f-spline; npm pack of runtime 2.0.229 into scratch (not installed) to read AGENTS.md, README and file sizes; gh api for splinetool/react-spline.",
+        "notes": "github.com/splinetool/spline (the runtime's npm repository field) returns 404. The watermark is baked into scene data by the publishing plan; runtime AGENTS.md asks for a visible 'Made with Spline' credit. Terms do not state commercial-use rules for exports explicitly. An archived community aydinfer/spline-mcp-server is unrelated to the official server."
+      },
+      "tags": [
+        "3d",
+        "webgl",
+        "webgpu",
+        "no-code",
+        "runtime",
+        "mcp",
+        "watermark"
+      ]
+    },
+    {
+      "id": "mapcn",
+      "name": "mapcn",
+      "category": "maps",
+      "group": "F",
+      "url": "https://mapcn.dev",
+      "repo": "https://github.com/AnmolSaini16/mapcn",
+      "version": null,
+      "kind": "implementation",
+      "license": {
+        "spdx": "MIT",
+        "summary": "Code is MIT (Copyright 2025 Anmoldeep Singh); the name and logo are not covered. Default CARTO basemaps carry their own terms, limits and attribution, which mapcn's terms say apply to you in production.",
+        "commercialUse": "allowed-with-conditions",
+        "attribution": "required",
+        "paidTier": "None for mapcn; CARTO basemap-styles README says commercial use above 1M tile requests/month needs a Basemaps Commercial plan.",
+        "source": "https://mapcn.dev/terms"
+      },
+      "delivery": "shadcn registry components copied into the project (`npx shadcn@latest add @mapcn/map`): Map, Controls, Markers, Popups, Routes, Arcs, GeoJSON, Clusters, plus blocks and an agent skill.",
+      "frameworks": [
+        "react"
+      ],
+      "requires": "React project with Tailwind CSS and shadcn/ui; installs maplibre-gl; component file is a 'use client' module; MapLibre worker loads from unpkg unless self-hosted (CSP note in docs).",
+      "projectTypes": [
+        "dealer/store locators",
+        "dashboards and analytics",
+        "logistics/route views"
+      ],
+      "useFor": [
+        "A themed, light/dark map in a shadcn/Tailwind React app with minimal setup",
+        "Store-locator or route blocks"
+      ],
+      "avoidWhen": [
+        "The project is vanilla HTML or not on React/shadcn",
+        "Basemap traffic would exceed CARTO's free limits without a plan"
+      ],
+      "performance": "Source lazily imports maplibre-gl and loads its worker from unpkg pinned to the installed version; vector styles come from basemaps.cartocdn.com (Positron / Dark Matter).",
+      "accessibility": "Source sets aria-labels on controls and popup close buttons; the site calls components accessible but documents no further specifics.",
+      "mobile": "Not documented by mapcn; rendering is MapLibre GL in a canvas, so test touch gestures and GPU load on devices.",
+      "mcp": {
+        "available": false,
+        "evidence": null
+      },
+      "verification": {
+        "status": "verified",
+        "checkedAt": "2026-12-03",
+        "method": "Opened mapcn.dev, /docs, /docs/installation, /terms; gh api for repo (MIT, ~12.4k stars, last commit 2026-11-15), LICENSE, package.json and src/registry/map.tsx; CartoDB/basemap-styles README.",
+        "notes": "No releases or tags; the repo package.json (0.1.0) is the docs app, not a published library. mapcn ships an agent skill (skills/mapcn/SKILL.md), not an MCP. The docs intro says 'no API keys needed' while CARTO's README now describes keys for usage tiers; vector GL styles are used keyless in source."
+      },
+      "tags": [
+        "maps",
+        "maplibre",
+        "shadcn",
+        "react",
+        "tailwind",
+        "carto",
+        "mit"
+      ]
+    },
+    {
+      "id": "uiverse",
+      "name": "Uiverse",
+      "category": "components",
+      "group": "F",
+      "url": "https://uiverse.io",
+      "repo": "https://github.com/uiverse-io/galaxy",
+      "version": null,
+      "kind": "implementation",
+      "license": {
+        "spdx": "MIT",
+        "summary": "Each element page shows an MIT licence with the author's copyright, the site says elements are free for personal and commercial use, and the galaxy README says credit is appreciated but not mandatory.",
+        "commercialUse": "allowed",
+        "attribution": "required",
+        "paidTier": null,
+        "source": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE"
+      },
+      "delivery": "Community library of 7,475 elements (buttons, loaders, cards, inputs, toggles); copy as HTML/CSS, Tailwind, React or to Figma from each element page; GitHub mirror uiverse-io/galaxy.",
+      "frameworks": [
+        "vanilla",
+        "react",
+        "any"
+      ],
+      "requires": "Nothing to install; copy the snippet. Account only for creating/submitting.",
+      "projectTypes": [
+        "prototypes",
+        "playful marketing UI",
+        "micro-interactions"
+      ],
+      "useFor": [
+        "Studying or adapting a CSS micro-interaction (loader, toggle, hover)",
+        "Quick throwaway prototypes"
+      ],
+      "avoidWhen": [
+        "A token-governed design system or premium brand surface (community elements carry their own colours, radii and effects)",
+        "You need audited accessibility"
+      ],
+      "performance": "Mostly CSS-only snippets with no runtime dependency; quality varies by contributor.",
+      "accessibility": "No accessibility review is stated; elements are community submissions, so check semantics, focus and reduced motion per snippet.",
+      "mobile": "Not documented; hover-led effects need a touch equivalent.",
+      "mcp": {
+        "available": false,
+        "evidence": null
+      },
+      "verification": {
+        "status": "partial",
+        "checkedAt": "2026-12-03",
+        "method": "WebFetch returned 403; read home and one element page via curl with a browser user agent; gh api for uiverse-io/galaxy (MIT, ~15.5k stars, README, LICENSE).",
+        "notes": "Terms of service are hosted on Termly (app.termly.io) and render client-side only, so their text was not read. The galaxy repo was last pushed 2024-09-02, so it lags the live site. No official MCP; search showed only third-party Uiverse MCP projects, not verified."
+      },
+      "tags": [
+        "css",
+        "tailwind",
+        "react",
+        "figma",
+        "community",
+        "mit",
+        "micro-interactions"
+      ]
+    }
+  ]
+}

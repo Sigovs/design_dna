@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource registry (registry/resources.json)",
+  "description": "Shape only. lib/registry.mjs validateRegistry is authoritative and also checks what a schema cannot: ids unique across this file AND the motion techniques (external/motion-techniques/techniques/*.md, read live as category \"motion-technique\" — never copy them in here). Warnings (never errors): verification.status unverified or inaccessible; mcp.available true without mcp.evidence. Run: npm run resources -- --check.",
+  "type": "object",
+  "required": ["version", "updated", "resources"],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "https": { "type": "string", "pattern": "^https://" },
+    "list": { "type": "array", "items": { "type": "string" } }
+  },
+  "properties": {
+    "version": { "const": 1 },
+    "updated": { "$ref": "#/$defs/text", "description": "YYYY-MM-DD the registry was last changed" },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "group", "url", "repo", "version", "kind", "license", "delivery", "frameworks", "requires", "projectTypes", "useFor", "avoidWhen", "performance", "accessibility", "mobile", "mcp", "verification", "tags"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$", "description": "stable, unique across resources.json and the motion techniques; cited by dna/creative-mix.json" },
+          "name": { "$ref": "#/$defs/text" },
+          "category": { "$ref": "#/$defs/text", "description": "e.g. motion-library, component-library, inspiration-gallery, 3d, icons, fonts, tooling — search groups results by it" },
+          "group": { "$ref": "#/$defs/text", "description": "a finer family inside the category" },
+          "url": { "$ref": "#/$defs/https" },
+          "repo": { "oneOf": [{ "$ref": "#/$defs/https" }, { "type": "null" }] },
+          "version": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }], "description": "the version or commit that was read" },
+          "kind": { "enum": ["implementation", "inspiration", "both"] },
+          "license": {
+            "type": "object",
+            "required": ["spdx", "summary", "commercialUse", "attribution", "source"],
+            "properties": {
+              "spdx": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+              "summary": { "$ref": "#/$defs/text" },
+              "commercialUse": { "enum": ["allowed", "allowed-with-conditions", "paid", "restricted", "unknown"] },
+              "attribution": { "enum": ["required", "not-required", "unknown"] },
+              "paidTier": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+              "source": { "$ref": "#/$defs/text", "description": "where the licence was read" }
+            }
+          },
+          "delivery": { "$ref": "#/$defs/text", "description": "how it arrives: npm package, copy-paste component, CDN, MCP, website to browse" },
+          "frameworks": { "$ref": "#/$defs/list" },
+          "requires": { "description": "runtime, peers, account or key it needs; \"none\" when nothing", "oneOf": [{ "type": "string" }, { "type": "array" }, { "type": "object" }] },
+          "projectTypes": { "$ref": "#/$defs/list" },
+          "useFor": { "$ref": "#/$defs/list" },
+          "avoidWhen": { "$ref": "#/$defs/list" },
+          "performance": { "$ref": "#/$defs/text" },
+          "accessibility": { "$ref": "#/$defs/text" },
+          "mobile": { "$ref": "#/$defs/text" },
+          "mcp": {
+            "type": "object", "required": ["available"],
+            "properties": {
+              "available": { "enum": [true, false, "unverified"] },
+              "evidence": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] }
+            }
+          },
+          "verification": {
+            "type": "object", "required": ["status", "checkedAt", "method"],
+            "properties": {
+              "status": { "enum": ["verified", "partial", "unverified", "inaccessible"] },
+              "checkedAt": { "$ref": "#/$defs/text" },
+              "method": { "$ref": "#/$defs/text" },
+              "notes": { "type": "string" }
+            }
+          },
+          "tags": { "$ref": "#/$defs/list" }
+        }
+      }
+    }
+  }
+}

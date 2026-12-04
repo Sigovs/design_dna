@@ -127,6 +127,20 @@ exits 0 (stages 1–4), where \`<project>\` is this folder. The build plan's
 implementation gate runs the same check. The work is done when
 \`--gate done\` exits 0 (stages 1–4, 6 and 7, no open defect).
 
+## Creative resources and the creative mix
+
+Before the storyboard, without waiting to be asked: search the central registry against
+this brief — \`npm run resources -- --brief "<this folder>/BRIEF.md"\` in the design_dna
+working copy (\`${join(DNA_ROOT, 'registry', 'README.md')}\`): component and motion
+libraries, inspiration galleries, visual tools and the motion-techniques catalog, each
+with licence and verification status. Read only the categories this project needs.
+Name what earlier projects did that this one must not inherit, explore at least two
+genuinely different directions, and record the chosen one with its rough mix (any share
+may be 0) and every resource considered in \`dna/creative-mix.json\`:
+DISCOVERED → EVALUATED → SELECTED / REJECTED → IMPLEMENTED (file) → VERIFIED (browser
+evidence). Inspiration is not implementation; custom-built work is valid. Full procedure:
+\`skills/design-dna\` Step 2c.
+
 ## Browser QA
 
 Every page is checked in a real browser at ${QA_LIST}

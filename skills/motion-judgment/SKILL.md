@@ -520,7 +520,7 @@ Then, and only then:
 | [references/motion-judgment.md](references/motion-judgment.md) | Per-category judgment — entrances, scroll, parallax, pinning, navigation, hover, typography, video, cursors, loaders, ambient loops — plus camera vocabulary and timing judgment |
 | [references/motion-audit.md](references/motion-audit.md) | Auditing motion that exists: severity rubric, the AI-overload diagnostic, and what to remove first |
 | [references/implementation.md](references/implementation.md) | Framework-neutral implementation and the verification pass |
-| [external/motion-techniques/](../../external/motion-techniques/README.md) | Only after this skill has decided a beat earns movement: a reference catalog of advanced techniques (source, demo status, cost, mobile, reduced-motion fallback, licence) to offer from — up to two per task. Reference only; it binds nothing and never overrides `MJ1`–`MJ12` |
+| [external/motion-techniques/](../../external/motion-techniques/README.md) · `npm run resources -- --category motion-technique` | Only after this skill has decided a beat earns movement: a reference catalog of advanced techniques, searchable with the rest of the registry (source, demo status, cost, mobile, reduced-motion fallback, licence) to offer from — up to two per task. Reference only; it binds nothing and never overrides `MJ1`–`MJ12` |
 
 ## Checklist
 

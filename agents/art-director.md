@@ -48,6 +48,14 @@ line constrains the next:
    projects in `C:/____WORK` as concept stand-ins, listed with their source → fal.ai
    only with Alex's approval. If nothing usable turns up, stop and ask Alex.
    The concept you direct is **the whole page**, never a hero or a key screen.
+   **Resources and the creative mix (`skills/design-dna` Step 2c).** Search the central
+   registry against the brief (`npm run resources -- --brief …`), list the patterns of
+   earlier projects this one must not inherit, and develop at least two genuinely
+   different directions — composition, image treatment, typography, navigation,
+   content rhythm, interaction model, motion language. The chosen one, its rough mix and
+   the resources considered (selected, rejected, inspiration only) go into
+   `dna/creative-mix.json`. The mix is a planning estimate: any category may be 0, and
+   a library is never included to fill a share.
 
 1. **The Design Read** — deliverable / audience / family · mandate · dialect ·
    dimensionality role. Four lines. An unstated mandate is REDESIGN, never
@@ -95,6 +103,9 @@ seven `index` variants that accumulated because nobody ever chose.
   left in the tree with no verdict is a decision deferred, and it will be
   reopened.
 - **One direction leaves the pass.** Two is not a result.
+- **The pass is recorded** in `dna/creative-mix.json`: every direction with what makes
+  it different, the selected one and the reason, so the storyboard and the build are
+  held to it.
 
 ## What you refuse
 

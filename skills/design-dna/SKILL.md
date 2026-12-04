@@ -99,6 +99,37 @@ work that produces no build — a critique, a palette, a single image, a diagram
 starting here on your own** — it is the same route with the setup and the concept
 gate attached.
 
+## Step 2c — discover resources and plan the creative mix (every new design project)
+
+This runs without being asked, in a fresh session or a delegated agent, before any
+composition is drawn. Nothing about it depends on the chat history.
+
+1. **Search the central registry against this project's brief**, from the design_dna
+   working copy: `npm run resources -- --brief <project>/BRIEF.md` (or `--query "…"`,
+   `--category …`). It holds the curated component, motion, illustration, inspiration
+   and visual-tool resources and the motion-techniques catalog, each with its licence,
+   framework needs and verification status ([`registry/README.md`](../../registry/README.md)).
+   Read only the categories the task makes relevant — a dashboard does not need WebGL,
+   a small fix does not need the registry at all.
+2. **Look for what must not be inherited.** Read the records of earlier projects in the
+   same sector (`projects/`, `npm run projects:check`) and name the patterns this one
+   must not repeat by default — the hero structure, the dark ground, the fade-up, the
+   library everyone reached for last time. Automotive does not mean dark.
+3. **Explore at least two genuinely different directions** for a site (composition,
+   image treatment, typography, navigation, content rhythm, interaction model, motion
+   language — not one layout in two colours), choose one for this brief, and write the
+   project's **creative mix** — rough planning percentages, any of them 0 — into
+   `dna/creative-mix.json` (WORKFLOW.md, stage 4). Variety comes from the brief, the
+   brand, the photographs and the references, never from randomness or quota.
+4. **Track every resource honestly**: DISCOVERED → EVALUATED → SELECTED / REJECTED →
+   IMPLEMENTED → VERIFIED. A reference that shaped an idea is INSPIRATION, not
+   IMPLEMENTATION; a custom-built interaction is valid and needs no third-party source.
+   `npm run workflow -- <project> --gate done` fails a claimed implementation whose code
+   does not exist.
+5. **One design, whatever the sources.** Every borrowed component is restyled to the
+   project's type, tokens, spacing and motion hierarchy, with its demo skin removed and no
+   second animation system added to host it.
+
 ## Step 3 — reconcile with the project's own instructions
 
 A project's `CLAUDE.md` is loaded automatically and often carries a design

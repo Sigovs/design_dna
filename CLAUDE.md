@@ -27,7 +27,7 @@ done.
 the local index of winners), 21st.dev (MCP and skills), the Awwwards skills, Awardy,
 ui-ux-pro-max and the DNA hooks are always installed. `hooks/mcp-health.mjs` checks and
 repairs them at every SessionStart, so they are never set up again by hand. Use them inside
-the DNA order. The technique palette is [`TECHNIQUES.md`](TECHNIQUES.md).
+the DNA order. The technique palette is [`TECHNIQUES.md`](TECHNIQUES.md). External creative resources — component and motion libraries, inspiration galleries, visual tools and the motion-techniques catalog — are one searchable registry: `npm run resources -- --brief <file>` ([`registry/README.md`](registry/README.md)); every new design project searches it and records its creative mix (`skills/design-dna` Step 2c).
 
 ## Order of authority
 

@@ -95,6 +95,16 @@ original design mode.
 2. Write the workflow artefacts before markup (`WORKFLOW.md`): requirements matrix, reference
    analysis, `images.json`, section storyboard. `npm run workflow -- <project> --gate
    implementation` must exit 0 before the build starts.
+   Before the storyboard, run resource discovery and write the creative mix
+   (`skills/design-dna` Step 2c, `dna/creative-mix.json`): search the registry against the
+   brief, explore at least two different directions, select or reject resources with a
+   reason. The mix is a planning estimate: any share may be 0, and no library is added to
+   fill one. Then build what was selected for real: a resource is reported IMPLEMENTED only
+   with its file, and VERIFIED only with browser evidence. "Considered React Bits" is not
+   a report; "rejected: React-only, the site is vanilla" is.
+   **Several sources, one design.** Restyle every borrowed component to the project's
+   type system, tokens, spacing and motion hierarchy; strip demo styling; keep one
+   animation system; add a dependency only when it earns its weight.
 3. Build the token layer first, then sections, then wire interactions.
 4. Verify in-browser at the five widths and write the refinement review (`dna/review.json`):
    each defect with its screenshot, location and fix — not an adjective. Report what you

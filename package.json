@@ -37,7 +37,7 @@
     "test:a11y": "node gates/test/a11y.test.mjs",
     "test:plan": "node gates/test/build-plan.test.mjs",
     "test:layers": "node gates/test/compositing-plan.test.mjs",
-    "test:gates": "npm run test:seal && npm run test:a1 && npm run test:structure && npm run test:content && npm run test:a11y && npm run test:plan && npm run test:layers && npm run test:workflow && npm run test:setup && npm run test:images && npm run test:diagnostics && npm run test:slop && npm run test:motion-catalog",
+    "test:gates": "npm run test:seal && npm run test:a1 && npm run test:structure && npm run test:content && npm run test:a11y && npm run test:plan && npm run test:layers && npm run test:workflow && npm run test:setup && npm run test:images && npm run test:diagnostics && npm run test:slop && npm run test:motion-catalog && npm run test:registry && npm run test:routing",
     "check": "npm run projects:check && npm run dialects:check && npm run evidence:check && npm run test:gates && npm run fixtures",
     "corrections": "node projects/corrections.mjs",
     "extract-ds": "node projects/extract-ds.mjs",
@@ -58,7 +58,11 @@
     "test:e2e": "node gates/test/e2e-workflow.test.mjs",
     "test:colors": "node gates/test/colors.test.mjs",
     "test:all": "npm run test:gates && npm run test:run && npm run test:e2e && npm run test:colors",
-    "test:motion-catalog": "node gates/test/motion-catalog.test.mjs"
+    "test:motion-catalog": "node gates/test/motion-catalog.test.mjs",
+    "resources": "node resources.mjs",
+    "resources:check": "node resources.mjs --check",
+    "test:registry": "node gates/test/registry.test.mjs",
+    "test:routing": "node gates/test/routing.test.mjs"
   },
   "devDependencies": {
     "live-server": "^1.2.2",

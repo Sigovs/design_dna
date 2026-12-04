@@ -646,7 +646,9 @@ while it is honest.
    `npm run fixtures` keeps four rejected artefacts on file as calibration for the
    instruments. *Since 2026-12-03* a build that uses the workflow (`WORKFLOW.md`)
    owes four checkable artefacts before markup — requirements matrix, reference
-   analysis, `images.json`, section storyboard — and a refinement review with
+   analysis, `images.json`, section storyboard with its creative mix (`dna/creative-mix.json`:
+   directions explored, resources from the central registry with an honest status —
+   inspiration is not implementation) — and a refinement review with
    screenshot evidence after it; objective defects block, creative diagnostics
    (section repetition, motion, type ranks, images) are review evidence only.
 1. **Two tiers, one precedence model.** Invariants are universal quality laws;

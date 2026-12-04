@@ -109,7 +109,7 @@ under `MJ1` (and report it against `MJ10`, advice since 2026-10-25), and a build
 plugin is the same defect as a build with no motion, arriving from the other
 side. Reach for one because the beat needs it.
 
-**Beyond the stack: the motion techniques catalog** (`external/motion-techniques/README.md`).
+**Beyond the stack: the registry and the motion techniques catalog** (`npm run resources -- --brief … --category motion-technique`, `external/motion-techniques/README.md`; animation libraries such as Motion, Anime.js, Motion Primitives and React Bits are in the same registry with their framework needs).
 When a beat genuinely needs something the plugins above do not give — a cursor-driven
 reveal, a flythrough, a momentum throw — read the catalog entry before proposing it: its
 mechanism, what it costs, its mobile behaviour, its reduced-motion still and its licence
@@ -117,6 +117,9 @@ mechanism, what it costs, its mobile behaviour, its reduced-motion still and its
 unless Alex asks for more, each with the content it serves. Build it inside the project's
 own pinned GSAP / Three.js rather than adding a second animation system, and verify it in
 the browser (`npm run gates` records motion at 1440 and 390). Most pages need none of them.
+Record each technique in `dna/creative-mix.json` with its status: IMPLEMENTED names the
+file, VERIFIED names the browser evidence (`.gates/motion.json`, the screenshots), and the
+mobile behaviour and reduced-motion still are written beside it.
 
 ## Working with Alex
 

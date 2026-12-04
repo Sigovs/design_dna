@@ -61,6 +61,29 @@ as an atmospheric gradient.
    not sure about it yet (2026-10-05). Do not promote it, and do not cite it as a
    rule.
 
+## Local modifications
+
+This copy is no longer byte-identical to upstream. Re-vendoring must carry these
+over or drop them on purpose.
+
+- **2026-12-03 — `--strict` gate.** Upstream exits 0 whenever the scan ran, so
+  it could not fail a build. Added to `scripts/scan.mjs`: `--strict`
+  (`--fail-on=error`), `--strict-warnings` (`--fail-on=warning`),
+  `--policy=`; `column` and `match` on every hit; in `--json`, `severity`
+  per finding and per hit plus `strict`, `failOn`, `policy`, `summary`,
+  `passed` (all additive). Default output and the default exit code are
+  unchanged.
+- **2026-12-03 — four local `defect` tells, `d01`–`d04`** (lorem ipsum,
+  unfilled template instructions, TODO/FIXME in rendered text, dead links), in
+  their own marked block after tell 35. None of the 35 upstream tells is an
+  objective defect (each is documented as a lead with false positives), so
+  without these a strict gate could never fail. They are the only errors in
+  the shipped `strict-policy.json`.
+- **New files:** `strict-policy.json` (severity + reason per tell id; 07, 30
+  and 34 pinned as warnings with the house conflicts above) and
+  `scripts/scan.strict.test.mjs`. `scripts/scan.test.mjs` is untouched
+  upstream and still passes.
+
 ## Status
 
 Nothing here binds. Promotion into `skills/` happens only as a diff Alex approves.

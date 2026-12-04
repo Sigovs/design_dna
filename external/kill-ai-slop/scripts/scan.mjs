@@ -10,6 +10,18 @@
   Usage:
     node scan.mjs [root] [--json] [--no-color]
                   [--only=01,06] [--skip=19] [--exclude=path] [--rules=extra.mjs]
+                  [--strict | --strict-warnings | --fail-on=error|warning]
+                  [--policy=strict-policy.json]
+
+  Exit codes (local design_dna addition, 2026-12-03 — see PROVENANCE.md):
+    default        0 whenever the scan ran, hits or not (upstream behaviour)
+    --strict       1 if any ERROR-severity hit remains after deslop-ignore, else 0
+                   (= --fail-on=error). Severity per tell id comes from
+                   ../strict-policy.json; every tell not promoted there is a warning.
+    --strict-warnings
+                   1 if any hit at all remains (= --fail-on=warning) — an explicit
+                   policy choice, not the default gate.
+    bad input      1 (missing root, broken --rules / --policy, bad --fail-on)
 
   Suppressing confirmed-intentional hits, in source comments:
     deslop-ignore [ids…]            suppress hits on the same line
@@ -36,6 +48,16 @@ const onlyIds = new Set(flagValues("only").map(normalizeId));
 const skipIds = new Set(flagValues("skip").map(normalizeId));
 const excludes = flagValues("exclude");
 const rulesFiles = flagValues("rules");
+// Strict gate (local addition). --fail-on wins over the two shorthands.
+const failOnValues = flagValues("fail-on");
+const failOnArg = failOnValues.length ? failOnValues[failOnValues.length - 1] : null;
+if (failOnArg !== null && failOnArg !== "error" && failOnArg !== "warning") {
+  console.error(`--fail-on must be "error" or "warning"`);
+  process.exit(1);
+}
+const failOn =
+  failOnArg ?? (args.includes("--strict-warnings") ? "warning" : args.includes("--strict") ? "error" : null);
+const policyArg = args.filter((a) => a.startsWith("--policy=")).map((a) => a.slice(9)).pop() || null;
 const useColor =
   !args.includes("--no-color") && process.stdout.isTTY && !asJson;
 // realpath both roots so the "skip the skill's own files" check still works
@@ -282,6 +304,28 @@ const TELLS = [
       /font-family:\s*[^;]*(?:fraunces|canela|tiempos|didot|freight|reckless|newsreader)/i,
       /oldstyle-nums|font-variant-numeric:\s*oldstyle/i,
     ] },
+  // ---- Local addition (design_dna, 2026-12-03), not upstream ----------------
+  // Objective release defects, not taste. These are the only tells the shipped
+  // strict-policy.json promotes to "error". Code/markup files only (not .md), so
+  // notes and READMEs that mention TODO or lorem ipsum are not matched.
+  { id: "d01", group: "defect", name: "placeholder filler text", fix: "replace with real copy before release",
+    patterns: [
+      /\blorem ipsum\b|\bdolor sit amet\b/i,
+    ] },
+  { id: "d02", group: "defect", name: "unfilled template instruction", fix: "fill the slot with real content, or keep the page out of release",
+    patterns: [
+      /\[(?:insert|your|enter)\s+[^\]\n]{1,40}\](?!\()/i,
+      /\b(?:your|company) (?:name|logo|text|headline|title|company|copy) here\b/i,
+    ] },
+  { id: "d03", group: "defect", name: "TODO/FIXME in rendered text", fix: "finish it, or move the note into a code comment",
+    patterns: [
+      />[^<>{}\n]*\b(?:TODO|FIXME)\b[^<>\n]*</,
+      /\b(?:alt|title|aria-label)\s*=\s*["'][^"'\n]*\b(?:TODO|FIXME)\b/,
+    ] },
+  { id: "d04", group: "defect", name: "dead link (href=\"#\", empty or javascript:)", fix: "link to a real destination; use a <button> for in-page actions",
+    patterns: [
+      /(?<![[\w.-])href\s*=\s*\{?\s*(["'`])(?:#|javascript:[^"'`\n]*)?\1/i,
+    ] },
 ];
 
 // Extra rule modules (--rules=file.mjs): each exports an array of tells shaped
@@ -316,6 +360,35 @@ for (const rulesPath of rulesFiles) {
     });
   }
 }
+
+// ---- strict policy (local addition) ----
+// Severity per tell id. Loaded on every run so --json can report it; a missing
+// policy only matters when a gate (--strict / --fail-on) depends on it.
+const SEVERITIES = new Set(["error", "warning"]);
+const defaultPolicyPath = resolve(dirname(fileURLToPath(import.meta.url)), "..", "strict-policy.json");
+const policyPath = policyArg ? resolve(policyArg) : defaultPolicyPath;
+let policy = { default: "warning", tells: {} };
+let policyLoaded = false;
+try {
+  const raw = JSON.parse(readFileSync(policyPath, "utf8"));
+  const def = raw.default ?? "warning";
+  if (!SEVERITIES.has(def)) throw new Error(`default must be "error" or "warning"`);
+  const tells = raw.tells ?? {};
+  if (typeof tells !== "object" || Array.isArray(tells)) throw new Error("tells must be an object");
+  for (const [id, entry] of Object.entries(tells)) {
+    if (!entry || !SEVERITIES.has(entry.severity)) {
+      throw new Error(`tell ${id}: severity must be "error" or "warning"`);
+    }
+  }
+  policy = { default: def, tells };
+  policyLoaded = true;
+} catch (err) {
+  if (policyArg || failOn) {
+    console.error(`Could not load strict policy ${escapeTerminal(policyPath)}: ${err.message}`);
+    process.exit(1);
+  }
+}
+const severityOf = (id) => policy.tells[normalizeId(id)]?.severity ?? policy.default;
 
 const isExcluded = (path) => {
   if (excludes.length === 0) return false;
@@ -425,7 +498,14 @@ function scanFile(path) {
         const key = `${tell.id}:${lineIndex}`;
         if (!seen.has(key) && !isSuppressed(tell.id, lineIndex)) {
           seen.add(key);
-          hits.push({ tell, line: lineIndex + 1, text: line.trim().slice(0, 100) });
+          const matched = match[0].split(/\r?\n/)[0].trim();
+          hits.push({
+            tell,
+            line: lineIndex + 1,
+            column: match.index - lineStarts[lineIndex] + 1,
+            text: line.trim().slice(0, 100),
+            match: matched.length > 80 ? `${matched.slice(0, 79)}…` : matched,
+          });
         }
         if (match[0] === "") matcher.lastIndex += 1;
       }
@@ -449,12 +529,25 @@ const byTell = new Map(); // id -> { tell, hits: [{file,line,text}] }
 for (const f of files) {
   for (const h of scanFile(f)) {
     if (!byTell.has(h.tell.id)) byTell.set(h.tell.id, { tell: h.tell, hits: [] });
-    byTell.get(h.tell.id).hits.push({ file: relative(resolvedRoot, f) || f, line: h.line, text: h.text });
+    byTell.get(h.tell.id).hits.push({
+      file: relative(resolvedRoot, f) || f,
+      line: h.line,
+      column: h.column,
+      text: h.text,
+      match: h.match,
+    });
   }
 }
 
 const groups = [...byTell.values()].sort((a, b) => a.tell.id.localeCompare(b.tell.id));
 const totalHits = groups.reduce((n, g) => n + g.hits.length, 0);
+const summary = { errors: 0, warnings: 0 };
+for (const g of groups) {
+  g.severity = severityOf(g.tell.id);
+  summary[g.severity === "error" ? "errors" : "warnings"] += g.hits.length;
+}
+const failing = failOn === "warning" ? summary.errors + summary.warnings : failOn === "error" ? summary.errors : 0;
+const exitCode = failing > 0 ? 1 : 0;
 
 if (asJson) {
   console.log(
@@ -464,37 +557,55 @@ if (asJson) {
         filesScanned: files.length,
         groups: groups.length,
         hits: totalHits,
+        strict: failOn !== null,
+        failOn,
+        policy: policyLoaded ? policyPath : null,
+        summary,
+        passed: exitCode === 0,
         findings: groups.map((g) => ({
           id: g.tell.id,
           group: g.tell.group,
           name: g.tell.name,
+          severity: g.severity,
           fix: g.tell.fix,
-          hits: g.hits,
+          hits: g.hits.map((h) => ({ ...h, id: g.tell.id, severity: g.severity, fix: g.tell.fix })),
         })),
       },
       null,
       2,
     ),
   );
-  process.exit(0);
+  process.exit(exitCode);
 }
 
 const c = (code, s) => (useColor ? `\x1b[${code}m${s}\x1b[0m` : s);
 const red = (s) => c("31", s);
 const dim = (s) => c("2", s);
 const bold = (s) => c("1", s);
+const yellow = (s) => c("33", s);
 
 console.log(`\n${bold("kill-ai-slop")} — scanned ${files.length} files under ${escapeTerminal(root)}\n`);
 if (groups.length === 0) {
   console.log("No slop signals found. (Still trust your eyes — open the pages.)\n");
+  if (failOn) console.log(`${bold("strict")} (fail on ${failOn}): passed — 0 errors, 0 warnings.\n`);
   process.exit(0);
 }
 
-for (const g of groups) {
-  console.log(`${red("slop")} ${bold(g.tell.id)} ${g.tell.name}  ${dim("→ " + g.tell.fix)}`);
-  const shown = g.hits.slice(0, 12);
+// Strict mode lists errors first and never truncates them; default output is
+// the upstream report, unchanged.
+const ordered = failOn
+  ? [...groups].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "error" ? -1 : 1))
+  : groups;
+for (const g of ordered) {
+  const label = !failOn ? red("slop") : g.severity === "error" ? red("error") : yellow("warn ");
+  console.log(`${label} ${bold(g.tell.id)} ${g.tell.name}  ${dim("→ " + g.tell.fix)}`);
+  const shown = failOn && g.severity === "error" ? g.hits : g.hits.slice(0, 12);
   for (const h of shown) {
-    console.log(`     ${dim(escapeTerminal(h.file + ":" + h.line))}  ${escapeTerminal(h.text)}`);
+    // The line excerpt is the first 100 chars; when the match sits past that,
+    // append the matched text so every item carries its own evidence.
+    const evidence = failOn && h.match && !h.text.includes(h.match) ? `  ${dim("match:")} ${escapeTerminal(h.match)}` : "";
+    const where = failOn ? `${h.file}:${h.line}:${h.column}` : `${h.file}:${h.line}`;
+    console.log(`     ${dim(escapeTerminal(where))}  ${escapeTerminal(h.text)}${evidence}`);
   }
   if (g.hits.length > shown.length) {
     console.log(dim(`     … and ${g.hits.length - shown.length} more`));
@@ -506,3 +617,11 @@ console.log(
   `${bold("→")} ${groups.length} groups, ${totalHits} hits. ` +
     dim("Confirm each by reading the code, then fix per references/fixes.md.\n"),
 );
+if (failOn) {
+  const verdict = exitCode === 0 ? "passed" : red("FAILED");
+  console.log(
+    `${bold("strict")} (fail on ${failOn}): ${verdict} — ${summary.errors} errors, ${summary.warnings} warnings. ` +
+      dim("Severity from strict-policy.json; deslop-ignore still applies.\n"),
+  );
+}
+process.exit(exitCode);

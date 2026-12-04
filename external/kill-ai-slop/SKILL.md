@@ -66,6 +66,19 @@ your own). Hits the user has confirmed as intentional can be pinned in source
 with `deslop-ignore`, `deslop-ignore-next-line 06`, or `deslop-ignore-file`
 comments — prefer the id-scoped forms so new tells still surface.
 
+**Release gate (local design_dna addition).** `--strict` exits 1 if any
+ERROR-severity hit remains after `deslop-ignore`; without it the scanner always
+exits 0 (upstream behaviour). Severity per tell id lives in
+`strict-policy.json`: only the objective defects `d01`–`d04` (lorem ipsum,
+unfilled template instructions, TODO/FIXME in rendered text, dead `href="#"` /
+empty / `javascript:` links) are errors; all 35 taste tells stay warnings, and
+07 / 30 / 34 are pinned as warnings because they conflict with house dialect
+rules. `--json` adds `severity` per finding and per hit plus
+`summary: {errors, warnings}`. `--strict-warnings` (= `--fail-on=warning`)
+fails on any hit and is an explicit policy choice; `--policy=file.json`
+replaces the shipped policy. A strict pass is not a triage: warnings still get
+read by hand.
+
 ### 3. Triage
 For every hit, open the file and decide **slop vs. intentional**. This is the
 step that separates this skill from a lint rule. A gradient, a serif, or an

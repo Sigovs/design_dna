@@ -101,6 +101,39 @@ new tells still surface. `scripts/rules.ru.mjs` ships as a working example of a
 `--rules` module (Russian AI-copywriting tells) and the template for your own
 language- or stack-specific rules.
 
+### Strict mode (local design_dna addition, not upstream)
+
+By default the scanner exits 0 whenever the scan ran, hits or not. That is the
+upstream behaviour and it is kept. For a release gate, add `--strict`:
+
+```bash
+node scripts/scan.mjs src --strict            # exit 1 if any ERROR hit remains
+node scripts/scan.mjs src --strict --json     # severity per hit + summary {errors, warnings}
+node scripts/scan.mjs src --strict-warnings   # exit 1 on any hit (= --fail-on=warning)
+node scripts/scan.mjs src --strict --policy=my-policy.json
+```
+
+Severity comes from `strict-policy.json`, which classifies every tell id with a
+reason. **Only objective defects are errors**: `d01` lorem ipsum, `d02`
+unfilled template instructions (`[Insert headline]`, `Your logo here`),
+`d03` TODO/FIXME in rendered text or in alt/title/aria-label, and `d04` dead
+links (`href="#"`, `href=""`, `javascript:`). These four are local tells in
+the `defect` group; they run in every mode and are code/markup only (not
+`.md`). All 35 upstream tells stay **warnings**, because each is documented as a
+lead with known false positives. Tells 07, 30 and 34 are pinned as warnings on
+purpose: they conflict with house dialect rules (see the policy). Tells added
+with `--rules` are warnings unless a `--policy` file names them.
+
+`deslop-ignore` directives still suppress hits in strict mode. Strict output
+lists errors first, never truncates them, and prints `file:line:column`, the
+line, the matched text when it sits past the excerpt, and the tell's fix.
+`--strict-warnings` is an explicit policy choice for a clean-room gate, not
+the default. Exit codes: 0 pass, 1 for a failed gate or bad input (missing
+root, broken `--rules`/`--policy`, bad `--fail-on`). A strict run refuses to
+start when its policy cannot be loaded, so a missing file never passes a gate.
+Mockups with deliberate `href="#"` should not run strict, or should pin each
+case with `deslop-ignore d04`.
+
 ## What's inside
 
 | File | |
@@ -111,3 +144,5 @@ language- or stack-specific rules.
 | `references/fixes.md` | Before→after remediation patterns. |
 | `scripts/scan.mjs` | The dependency-free scanner. |
 | `scripts/rules.ru.mjs` | Example `--rules` module: Russian copy tells. |
+| `strict-policy.json` | Local: severity (error / warning) and reason per tell id for `--strict`. |
+| `scripts/scan.strict.test.mjs` | Local: exit-code and severity tests for `--strict`. |

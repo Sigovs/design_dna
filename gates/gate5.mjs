@@ -12,7 +12,7 @@
  * read (TASTE §0, rule 7), then the page opened in the browser and Alex asked
  * for a score out of 10.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { validateChain, CHAIN } from './lib/seal.mjs';
 
@@ -38,10 +38,17 @@ if (!chain.ok) {
   process.exit(1);
 }
 
-const shots = ['01-desktop-hero-1440x900.png', '02-desktop-full-1440.png', '03-mobile-hero-390x844.png', '04-mobile-full-390.png']
-  .map((f) => join(gatesDir, 'shots', f)).filter((s) => existsSync(s));
+/* the five QA captures written by `npm run gates` (.gates/visual-qa.json); the old
+   hand-made shots/ names are still listed when a project has them */
+let qa = null;
+try { qa = JSON.parse(readFileSync(join(gatesDir, 'visual-qa.json'), 'utf8')); } catch {}
+const shots = [
+  ...((qa && qa.viewports) || []).map((v) => join(root, v.screenshot)),
+  ...['01-desktop-hero-1440x900.png', '02-desktop-full-1440.png', '03-mobile-hero-390x844.png', '04-mobile-full-390.png']
+    .map((f) => join(gatesDir, 'shots', f)),
+].filter((s) => existsSync(s));
 
-console.log(`\n\x1b[32mBinding checks pass.\x1b[0m Before showing, the whole-page read (TASTE §0, rule 7), at 1440 and 390:`);
+console.log(`\n\x1b[32mBinding checks pass.\x1b[0m Before showing, the whole-page read (TASTE §0, rule 7), at 1920, 1440, 1024, 768 and 390:`);
 console.log(`  · one idea — every section carries the same governing idea, down to the footer`);
 console.log(`  · finished — the sections connect as one piece, top to bottom`);
 console.log(`  · the buyer's UX — find what is for sale, understand it, compare it, act; keyboard as well as touch`);

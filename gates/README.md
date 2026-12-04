@@ -4,7 +4,8 @@ Five gates, in order, and the machinery that stops any of them being skipped.
 
 > **Since 2026-10-25 (Alex, step 3) only Gate 1 binds.** Its checks are the floors
 > that still hold: keyboard and visible focus, 44px targets, reduced motion with
-> nothing hidden, no horizontal scroll, no console errors. Every other artefact is a
+> nothing hidden, no horizontal scroll, no console errors, and (since 2026-12-03)
+> the objective checks in `checks.mjs`. Every other artefact is a
 > report — missing, stale, failing or out of order is listed in `notes`, never in
 > `problems`. `.gates/declare.json` is optional, and Gate 4 without a ledger lists
 > the claim-shaped strings to check instead of failing. `gate5` refuses only on
@@ -22,8 +23,63 @@ Gate 5  Human Desirability                        — Alex's verdict. Never seal
 
 ```sh
 npm run gates -- <project-dir>     # run 1–4, write the artefacts, seal the chain
+npm run gates -- <project-dir> --no-diagnostics   # binding checks only
 npm run gate5 -- <project-dir>     # refuse or release the screenshot handoff
 ```
+
+## Widths, visual QA, blocking and diagnostics (2026-12-03)
+
+**Widths.** Every run renders the five QA widths from `lib/viewports.mjs` —
+1920×1080, 1440×900, 1024×768, 768×1024, 390×844, labelled `w1920` … `w390`.
+`.gates/declare.json` `viewports` can only add: an entry at a required width merges
+into it (its height wins, its label becomes an alias), an entry at a new width is
+appended. The pre-2026-12-03 labels still resolve wherever a declaration names a
+viewport (`primaryViewport`, `commitments[].viewport`, `a1`/`hero` `perViewport`):
+`desktop` → `w1440`, `mobile` → `w390`. The primary viewport defaults to `w1440`;
+Gate 3 means, Gate 4 harvesting, keyboard, dialogs and reduced motion run there.
+
+**Visual QA artefact.** Each width gets a full-page capture in
+`.gates/screens/<label>.png` (cleared at the start of every run), and the run writes
+`.gates/visual-qa.json`, the shape the workflow validator reads:
+
+```json
+{ "page": "index.html", "capturedAt": "…", "sourceSeal": "…",
+  "viewports": [{ "label": "w1920", "w": 1920, "h": 1080, "screenshot": ".gates/screens/w1920.png" }],
+  "missingWidths": [],
+  "motion": { "observed": true, "report": ".gates/motion.json" },
+  "findings": [] }
+```
+
+`.gates/` is outside the source seal, so captures never make an artefact stale.
+
+**Finding shape** (`lib/findings.mjs`): `{ severity: 'error' | 'warning', rule,
+message, evidence, location, fix }`. `error` blocks; `warning` is review evidence.
+
+**Objective checks — `checks.mjs`, binding (Gate 1 blockers):**
+
+| rule | severity | what |
+| --- | --- | --- |
+| `image.failed-load` | error | an `<img>` with a source that did not decode |
+| `request.failed` | error | a same-origin document, script, stylesheet, image, font or media request answered ≥ 400 or failed (aborts excepted); a broken `<img>` is reported once, as above |
+| `link.missing-target` | error | a same-origin `<a>`/`<area>` href with no file behind it (HEAD/GET via the gate server, then a disk check that accepts a directory's `index.html`) |
+| `link.missing-anchor` | error | an in-page `#fragment` with no element of that id or name (`#`, `#top`, `#/…`, `#!…` are skipped) |
+| `dom.duplicate-id` | error | an id used more than once |
+| `form.no-submit` | warning | a `<form>` with no submit button inside or associated by `form=` |
+
+A defect seen at several widths is one finding, with the widths in its evidence.
+Page errors and cross-origin request failures stay in Gate 1's console-error bucket
+as before.
+
+**Design review diagnostics — never blocking unless a module returns `error`.**
+Loaded only if the file exists: `sections.mjs` `diagnoseSections` and
+`typography.mjs` `diagnoseTypography` at every width, `motion.mjs`
+`diagnoseMotion` at w1440 and w390, `images.mjs` `auditImages` at the primary width
+when `<project>/dna/images.json` exists. Output goes to `.gates/diagnostics.json`
+(and `.gates/motion.json` when motion was observed). A module that throws is
+recorded as a `diagnostics.crashed` warning; the run continues. The summary prints
+**BLOCKING — Gate 1 objective checks**, then **Design review diagnostics (not
+blocking)**, then `RESULT: PASS` or `RESULT: BLOCKED`. Exit code: 1 when any Gate 1
+blocker exists, 0 otherwise, whatever the warnings.
 
 ## Why this exists
 
@@ -68,7 +124,8 @@ composition is good.
 
 | file | what it does |
 | --- | --- |
-| `run.mjs` | Runs Gates 1–4 against a project, writes the six artefacts and `chain.json`, merges forward any human answers already given, exits non-zero unless the chain validates. |
+| `run.mjs` | Runs Gates 1–4 against a project at the five QA widths, writes the chain artefacts, `chain.json`, `visual-qa.json`, `diagnostics.json` and the captures in `screens/`, merges forward any human answers already given, exits non-zero unless the chain validates. |
+| `checks.mjs` | Part of Gate 1. The objective checks: broken images, failed same-origin requests, dead internal links and anchors, duplicate ids (errors); forms with no submit (warning). |
 | `gate5.mjs` | Refuses the screenshot handoff unless the chain validates. Prints each artefact as NOT RUN / STALE / pass / fail. A refusal here is a **workflow** failure and is reported as one — it is never recorded as taste evidence. |
 | `lib/seal.mjs` | Presence, staleness and order. Defines `CHAIN`, the six required artefacts in sequence. |
 | `lib/server.mjs` | A dependency-free static server with HTTP range support, so a `<video>` can seek. Replaces the `python3 -m http.server` spawn, which on Windows resolved to a Store shim that exited immediately and turned every measured assertion into a silent fallback. |
@@ -148,6 +205,7 @@ the source master and obvious on the render.
 
 ```sh
 npm run test:gates        # all seven suites
+npm run test:run          # the runner end to end: five widths, visual-qa.json, the objective checks, legacy labels
 npm run test:a11y         # keyboard, targets, reduced motion, Lenis — bad cases and known false positives
 npm run test:plan         # the build-plan pop-up: lifecycle Бриф → Концепт → Ассеты → Сборка → Проверка, approval gates and their invalidation, BRIEF.md as source of facts, realtime 3D, DNA100 → Концепт/Сборка, DNA101 → Ассеты, radios, scroll architecture vs operations, exclusive boxes, evidence-only recommendations, v1 migration, Bootstrap/Tailwind, GSAP/Lenis, persistence
 npm run test:layers       # the compositing plan (DNA101): alpha subjects, flattened images, HUD as SVG/HTML, paid vs local, approval

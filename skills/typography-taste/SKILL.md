@@ -30,6 +30,21 @@ serialise — they read everything in order to find out what matters — which i
 most expensive possible failure mode and it happens before any aesthetic
 judgement is made.
 
+**How it is evaluated** — one framework, replacing the three different ratios that
+used to sit in `DNA7` (~1.6×), the slop scanner's tell 12 (≥1.25×) and this rule:
+- *Objective, blocking* (readability and access, measured in the browser by
+  `npm run gates`): functional text at or above the 14px floor (`I7`); body line
+  height at least 1.2× its size; contrast AA on the composited render (color `I1`,
+  `I6`); never more than one `h1`. (A missing `h1` and a skipped heading level
+  are reported as warnings.)
+- *Diagnostic, for the design review* (reported by `gates/typography.mjs`, never a
+  failure): the rendered ranks and the ratio between neighbours; the same role at
+  different sizes across sections; line lengths outside roughly 30–90 characters;
+  responsive behaviour of the display sizes across the five QA widths. A small size
+  ratio is a question for the reviewer — does weight, register or position carry
+  the step? — not a defect by itself. No H1-to-body ratio is required.
+- The slop scanner's tell 12 stays a lead (a warning, also in `--strict`).
+
 ### I2 — Type roles are defined and bounded; body-length text is built for reading
 
 Define the roles your system has (display, body, label, data — or fewer) and which

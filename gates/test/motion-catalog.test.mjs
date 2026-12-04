@@ -19,7 +19,8 @@ const CAT = join(ROOT, 'external', 'motion-techniques');
 let failures = 0;
 const check = (c, m) => { console.log(`${c ? '\x1b[32m✓' : '\x1b[31m✗'}\x1b[0m ${m}`); if (!c) failures++; };
 
-const KEYS = ['id', 'name', 'repo', 'commit', 'demo', 'demo_verified', 'stack', 'licence', 'copy_allowed', 'complexity', 'gsap_compatible', 'tags'];
+const KEYS = ['id', 'name', 'repo', 'commit', 'demo', 'demo_verified', 'stack', 'licence', 'copy_allowed', 'complexity', 'gsap_compatible', 'tags', 'evidence_level'];
+const LEVELS = ['working-source', 'live-demo', 'local-poc', 'research-only', 'unlicensed-reference'];
 const SECTIONS = ['How it works', 'Use when', 'Do not use when', 'Performance', 'Mobile', 'Accessibility', 'Reduced-motion fallback', 'Licence and attribution', 'Implementation notes'];
 
 function frontMatter(text) {
@@ -49,6 +50,9 @@ for (const f of files) {
   check(repoOk, `${f}: repo is a real source URL or an explicit "none"`);
   check(/^"?(yes|attribution|no)\b/.test(fm.copy_allowed || ''), `${f}: copy_allowed is yes / attribution / no`);
   check(/^"?(low|medium|high)\b/.test(fm.complexity || ''), `${f}: complexity is low / medium / high`);
+  const level = (fm.evidence_level || '').replace(/^"|"$/g, '');
+  check(LEVELS.includes(level), `${f}: evidence_level is one of ${LEVELS.join(' / ')} (${level || 'missing'})`);
+  if (level === 'unlicensed-reference') check(/^"?no/.test(fm.copy_allowed || ''), `${f}: an unlicensed reference is copy_allowed: no`);
   if (/^"?(none|unlicensed|all rights reserved)|study only/i.test(fm.licence || '')) check(/^"?no\b/.test(fm.copy_allowed || ''), `${f}: an unlicensed source is marked copy_allowed: no`);
   const heads = [...text.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim());
   const absent = SECTIONS.filter((s) => !heads.some((h) => h.toLowerCase().startsWith(s.toLowerCase())));
@@ -63,6 +67,8 @@ for (const f of files) check(readme.includes(`techniques/${f}`), `README indexes
 check(/not a (mandatory|required)|never mandatory|optional/i.test(readme), 'README states the catalog is optional reference material');
 check(/two|2\b/.test(readme) && /reduced.motion/i.test(readme) && /mobile/i.test(readme), 'README carries the offer rule: up to two, each with mobile and reduced-motion answers');
 check(existsSync(join(CAT, 'PROVENANCE.md')), 'PROVENANCE.md exists');
+check(LEVELS.every((l) => readme.includes(l)), 'README explains every evidence level');
+check(/not a production-readiness claim/i.test(readme), 'README says a listing is not a production-readiness claim');
 
 const link = 'external/motion-techniques';
 check(readFileSync(join(ROOT, 'TECHNIQUES.md'), 'utf8').includes(link), 'TECHNIQUES.md links the catalog');

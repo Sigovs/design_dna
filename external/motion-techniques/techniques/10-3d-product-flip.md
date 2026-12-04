@@ -9,6 +9,7 @@ stack: "vanilla HTML/CSS/JS, no build; vendored gsap 3.15.0 + ScrollTrigger 3.15
 licence: MIT
 copy_allowed: attribution
 complexity: low
+evidence_level: local-poc
 gsap_compatible: "native — GSAP + ScrollTrigger drive every variation (Lenis runs on gsap.ticker); no second animation system"
 tags: [3d, flip, rotate, card, scroll, scrolltrigger, css-3d, perspective, webgl, gallery]
 runners_up:

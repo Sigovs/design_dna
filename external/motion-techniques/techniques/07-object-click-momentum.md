@@ -9,6 +9,7 @@ stack: "gsap 3.15.1 — src/Draggable.js + src/InertiaPlugin.js + src/utils/Velo
 licence: "GSAP Standard 'no charge' licence (not an OSI/SPDX licence) — https://gsap.com/standard-license"
 copy_allowed: "attribution — use and reproduce the published package (free, incl. commercial) with its notices intact; the grant names no right to modify; barred inside no-code visual animation builders that compete with Webflow"
 complexity: low
+evidence_level: working-source
 gsap_compatible: "native — it is GSAP; adds no second animation system"
 tags: [drag, inertia, momentum, throw, spin, rotation, gesture, gsap, draggable]
 runners_up:

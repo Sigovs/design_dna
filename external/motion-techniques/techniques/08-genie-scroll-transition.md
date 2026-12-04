@@ -9,6 +9,7 @@ stack: "vanilla ES modules, no dependencies: SVG filter (feImage + feColorMatrix
 licence: "none — study only"
 copy_allowed: no
 complexity: medium
+evidence_level: unlicensed-reference
 gsap_compatible: "yes once rewritten — the source drives the filter with SMIL and the travel with WAAPI (two timing systems outside GSAP); both are values GSAP can own instead"
 tags: [genie, distortion, svg-filter, displacement-map, transition, minimise, funnel, dom]
 runners_up:

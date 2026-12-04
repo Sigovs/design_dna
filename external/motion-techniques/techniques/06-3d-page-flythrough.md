@@ -9,6 +9,7 @@ stack: "three 0.184.0, gsap 3.15.0 (core + Observer), vite 8.0.16 — as resolve
 licence: "none — study only"
 copy_allowed: no
 complexity: medium
+evidence_level: unlicensed-reference
 gsap_compatible: "yes — GSAP is the only tween system (quickTo on a camera-progress proxy); it uses Observer for virtual wheel/touch input instead of native scroll, which is the part to replace"
 tags: [3d, webgl, three, camera, path, scroll, flythrough, gallery, depth]
 runners_up:

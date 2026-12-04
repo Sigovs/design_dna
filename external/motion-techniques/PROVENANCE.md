@@ -21,3 +21,14 @@
   repository is a licence-less fork of `cortiz2894/mouse-effects` and a damped wave
   equation, not a fluid simulation; "GSAP scroll & clip-path" has clip-path in one of its
   seven effects.
+
+- **Entries 11–20 (2026-12-03, the portfolio effects):** dot matrix reveal, liquid
+  distortion, particle morph, record wall, rift transition, floral scramble, grid collage,
+  book flip, warped grid, walkthrough zoom. Same method: cloned read-only outside the
+  repository, read at the listed commit, demos opened in headless Chromium or the
+  repository's prebuilt files served statically. Licences: MIT (11, 12, 13, 14, 15, 17,
+  18, 19), GSAP Standard licence (16), none — study only (20). Approximations are labelled
+  in the entry name: "floral scramble" and "warped grid" have no exact published
+  implementation; the rift tear works between two images, not whole pages. tympanus.net
+  answered 403 to automation throughout. Each entry carries an `evidence_level`
+  (README, "Evidence levels"); a listing is not a production-readiness claim.

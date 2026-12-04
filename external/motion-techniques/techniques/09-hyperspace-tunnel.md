@@ -9,6 +9,7 @@ stack: "TypeScript, ogl 1.0.11 (as resolved in package-lock.json), no other runt
 licence: Unlicense
 copy_allowed: yes
 complexity: medium
+evidence_level: working-source
 gsap_compatible: "yes — it owns its own rAF loop and eases `throttle` itself with a per-frame lerp; set throttleLerpFactor to 1 and let GSAP tween the value, so GSAP owns the timing and the library only renders"
 tags: [hyperspace, warp, starfield, tunnel, webgl, ogl, shader, transition, space]
 runners_up:

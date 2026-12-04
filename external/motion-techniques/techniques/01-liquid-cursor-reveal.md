@@ -10,6 +10,7 @@ stack: "Next.js 16.1.1, React 19.2.3, three 0.182.0, @react-three/fiber 9.5.0, @
 licence: "none — study only"
 copy_allowed: no
 complexity: medium
+evidence_level: unlicensed-reference
 gsap_compatible: "yes — the effect has no GSAP in it; it adds a WebGL render loop, not a second tween system"
 tags: [cursor, webgl, shader, mask, reveal, image, ripple]
 ---

@@ -9,6 +9,7 @@ stack: "TypeScript 7.0.2 source, zero runtime dependencies; DOM + CSS 3D (matrix
 licence: MIT
 copy_allowed: attribution
 complexity: medium
+evidence_level: local-poc
 gsap_compatible: "partly — the vanilla engine runs its own rAF physics (inertia + spring snap), a second motion system beside GSAP, but it idles at rest; the pure core (curvePose) can be driven by a GSAP tween instead"
 tags: [carousel, 3d, css-3d, drag, inertia, keyboard, a11y, headless]
 ---

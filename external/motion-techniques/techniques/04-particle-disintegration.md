@@ -9,6 +9,7 @@ stack: "vanilla ES2015 UMD (disintegrate.js, 772 lines) + html2canvas 1.0.0-alph
 licence: MIT
 copy_allowed: attribution
 complexity: medium
+evidence_level: working-source
 gsap_compatible: "only loosely — it starts its own permanent rAF loop and reacts to the element's position, so any mover (CSS, GSAP) can drive it, but it is a second render loop that never stops"
 tags: [particles, canvas, dom, html2canvas, destruction, transition]
 ---

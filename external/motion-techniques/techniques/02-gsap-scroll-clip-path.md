@@ -9,6 +9,7 @@ stack: "plain HTML/CSS/JS, gsap@3 + ScrollTrigger from jsDelivr (floating major 
 licence: "MIT — declared in README only; no LICENSE file, GitHub detects none"
 copy_allowed: attribution
 complexity: low
+evidence_level: working-source
 gsap_compatible: "yes — it is GSAP + ScrollTrigger; it would add nothing new to a GSAP project"
 tags: [scroll, clip-path, gsap, scrolltrigger, reveal, parallax, type, cursor]
 ---

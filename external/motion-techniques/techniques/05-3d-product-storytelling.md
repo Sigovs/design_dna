@@ -9,6 +9,7 @@ stack: "React 19.1.1, Vite 7.1.7, three 0.180.0, @react-three/fiber 9.3.0, @reac
 licence: "none — study only (code). Bundled third-party assets: MacBook GLB models CC-BY-4.0 (jackbaeten, Sketchfab); SF Pro font files (Apple, not licensed for web redistribution); Apple product copy and footage"
 copy_allowed: no
 complexity: high
+evidence_level: unlicensed-reference
 gsap_compatible: "yes — GSAP drives everything, including the Three.js object (tweens group.rotation and material opacity); no second animation system, but a continuous R3F render loop"
 tags: [3d, product, webgl, scroll, scrolltrigger, pin, mask, video-texture, react-three-fiber]
 ---
